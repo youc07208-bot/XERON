@@ -415,9 +415,11 @@ function doAct(user, body) {
     if (!title) throw new Error('empty');
     if (!Array.isArray(db.tracks)) db.tracks = [];
     const audio = body.audio ? saveDataUrl(body.audio, 'music') : null;
+    const cover = body.cover ? saveDataUrl(body.cover, 'image') : null;
+    if (body.cover && !cover) throw new Error('image');
     const url = clean(body.url || '', 300);
     if (!audio && !url) throw new Error(body.audio ? 'track_big' : 'empty');
-    const tr = { id: uid('tr'), author: me.id, title, artist: clean(body.artist || '', 60), url, audio, shares: 0, createdAt: now() };
+    const tr = { id: uid('tr'), author: me.id, title, artist: clean(body.artist || '', 60), url, audio, cover, shares: 0, createdAt: now() };
     db.tracks.unshift(tr);
     if (db.tracks.length > 300) db.tracks.length = 300;
     res.id = tr.id;
