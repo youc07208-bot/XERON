@@ -110,7 +110,8 @@ button,input,textarea{font-family:inherit}
 .composer textarea::placeholder{color:var(--muted)}
 .composer-foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
 .preview{margin-top:10px;position:relative;border-radius:14px;overflow:hidden}
-.preview img{display:block;width:100%;max-height:340px;object-fit:cover}
+.preview img,.preview video{display:block;width:100%;max-height:340px;object-fit:cover}
+.preview video{background:#000}
 .preview .x{position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;
   border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:15px}
 
@@ -129,7 +130,8 @@ button,input,textarea{font-family:inherit}
 .post-text{font-size:15.5px;margin:0 0 12px;white-space:normal;word-break:break-word}
 .tag{color:var(--accent2);cursor:pointer;font-weight:600}
 .post-media{border-radius:14px;overflow:hidden;margin-bottom:12px;background:var(--panel2)}
-.post-media img{display:block;width:100%;max-height:520px;object-fit:cover}
+.post-media img,.post-media video{display:block;width:100%;max-height:520px;object-fit:cover}
+.post-media video{background:#000}
 .post-stats{display:flex;gap:14px;font-size:12.5px;color:var(--muted);padding:0 2px 8px;flex-wrap:wrap}
 .post-actions{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:8px}
 .post-actions button{flex:1;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;
@@ -449,9 +451,9 @@ ar:{
   your_story:"قصتك", story_text:"اكتب نص القصة...", story_color:"اللون", story_publish:"نشر القصة",
   story_done:"تم نشر قصتك ", story_views:"مشاهدة",
   ph_post:"بماذا تفكّر يا {name}؟", ph_post_group:"اكتب في المجموعة...",
-  btn_art:"خلفية", btn_image:"صورة", btn_post:"نشر",
-  err_empty:"اكتب شيئاً أو أضف صورة", err_long:"النص طويل جداً (280 حرفاً كحد أقصى)", ok_posted:"تم نشر المنشور ",
-  ok_image:"تمت إضافة الصورة ", err_image:"الملف يجب أن يكون صورة", err_img_read:"تعذّر قراءة الصورة",
+  btn_art:"خلفية", btn_image:"صورة", btn_video:"فيديو", btn_post:"نشر",
+  err_empty:"اكتب شيئاً أو أضف صورة أو فيديو", err_long:"النص طويل جداً (280 حرفاً كحد أقصى)", ok_posted:"تم نشر المنشور ",
+  ok_image:"تمت إضافة الصورة ", ok_video:"تمت إضافة الفيديو ", err_image:"الملف يجب أن يكون صورة أو فيديو", err_vid_big:"الفيديو كبير جداً (6 ميغابايت كحد أقصى)", err_img_read:"تعذّر قراءة الملف",
   err_net:"تعذّر الاتصال بالخادم — تحقق من الشبكة", err_session:"انتهت الجلسة — سجّل الدخول من جديد", err_forbidden:"لا يمكنك القيام بهذا الإجراء", err_notfound:"العنصر غير موجود",
   b_like:"إعجاب", b_liked:"أعجبني", b_comment:"تعليق", b_share:"مشاركة", b_share_done:"تم النسخ ",
   b_save:"حفظ", b_saved:"محفوظ",
@@ -530,10 +532,10 @@ fr:{
   your_story:"Votre story", story_text:"Écrivez votre story…", story_color:"Couleur", story_publish:"Publier la story",
   story_done:"Story publiée ", story_views:"vues",
   ph_post:"Quoi de neuf, {name} ?", ph_post_group:"Écrire dans le groupe…",
-  btn_art:"Fond", btn_image:"Image", btn_post:"Publier",
-  err_empty:"Écrivez quelque chose ou ajoutez une image", err_long:"Texte trop long (280 caractères max)",
-  ok_posted:"Publication publiée ", ok_image:"Image ajoutée ", err_image:"Le fichier doit être une image",
-  err_img_read:"Impossible de lire l’image",
+  btn_art:"Fond", btn_image:"Image", btn_video:"Vidéo", btn_post:"Publier",
+  err_empty:"Écrivez quelque chose ou ajoutez une image ou une vidéo", err_long:"Texte trop long (280 caractères max)",
+  ok_posted:"Publication publiée ", ok_image:"Image ajoutée ", ok_video:"Vidéo ajoutée ", err_image:"Le fichier doit être une image ou une vidéo", err_vid_big:"Vidéo trop lourde (6 Mo max)",
+  err_img_read:"Impossible de lire le fichier",
   err_net:"Impossible de joindre le serveur — vérifiez le réseau", err_session:"Session expirée — reconnectez-vous", err_forbidden:"Action non autorisée", err_notfound:"Élément introuvable",
   b_like:"J’aime", b_liked:"Aimé", b_comment:"Commenter", b_share:"Partager", b_share_done:"Copié ",
   b_save:"Enregistrer", b_saved:"Enregistré",
@@ -614,9 +616,9 @@ en:{
   your_story:"Your story", story_text:"Write your story…", story_color:"Color", story_publish:"Publish story",
   story_done:"Your story is live ", story_views:"views",
   ph_post:"What’s on your mind, {name}?", ph_post_group:"Write in the group…",
-  btn_art:"Background", btn_image:"Image", btn_post:"Post",
-  err_empty:"Write something or add an image", err_long:"Text too long (280 chars max)", ok_posted:"Published ",
-  ok_image:"Image added ", err_image:"File must be an image", err_img_read:"Couldn’t read the image",
+  btn_art:"Background", btn_image:"Image", btn_video:"Video", btn_post:"Post",
+  err_empty:"Write something or add an image or video", err_long:"Text too long (280 chars max)", ok_posted:"Published ",
+  ok_image:"Image added ", ok_video:"Video added ", err_image:"File must be an image or video", err_vid_big:"Video is too large (6 MB max)", err_img_read:"Couldn’t read the file",
   err_net:"Couldn’t reach the server — check your network", err_session:"Session expired — sign in again", err_forbidden:"You can’t do this action", err_notfound:"Not found",
   b_like:"Like", b_liked:"Liked", b_comment:"Comment", b_share:"Share", b_share_done:"Copied ",
   b_save:"Save", b_saved:"Saved",
@@ -773,7 +775,7 @@ function absorb(d) {
   if (state.session && !state.users.some(u => u.id === state.session)) state.session = null;
 }
 const ERRMAP = { credentials: 'err_credentials', handle_taken: 'err_handle_taken', short_pw: 'err_short_pw', bad_pw: 'err_bad_pw', handle: 'err_handle',
-  empty: 'err_empty', long: 'err_long', image: 'err_image', mic: 'err_mic', forbidden: 'err_forbidden', notfound: 'err_notfound',
+  empty: 'err_empty', long: 'err_long', image: 'err_image', vid_big: 'err_vid_big', mic: 'err_mic', forbidden: 'err_forbidden', notfound: 'err_notfound',
   big: 'err_long', json: 'err_net', server: 'err_net', auth: 'err_session',
   turn: 'err_turn', cell: 'err_cell', ended: 'err_ended' };
 function onApiError(e) {
@@ -1060,16 +1062,23 @@ function viewHome() {
     <div class="card composer" style="margin-bottom:16px">${composerHTML(u, null)}</div>
     <div id="feed">${posts.length ? posts.map(postCard).join('') : `<div class="card empty"><div class="big">${ic('inbox')}</div>${esc(t('empty_feed'))}<div class="muted" style="font-size:13px;margin-top:8px">${esc(t('home_hint'))}</div></div>`}</div>`;
 }
+function mediaHTML(m, lazy) {
+  const isVid = /^(data:video\/|.*\.(mp4|webm|ogv|mov)(\?.*)?$)/i.test(m || '');
+  return isVid
+    ? `<video src="${esc(m)}" controls playsinline preload="metadata"${lazy ? '' : ' autoplay'}></video>`
+    : `<img src="${esc(m)}" alt="post"${lazy ? ' loading="lazy"' : ''}>`;
+}
 function composerHTML(u, groupId) {
   const d = state.draft || {};
   const ph = groupId ? t('g_composer_ph') : t('ph_post', { name: u.name.split(' ')[0] });
   return `<form data-form="post" id="postForm" ${groupId ? `data-group="${groupId}"` : ''}>
     <div class="row">${avatar(u, 44)}
       <textarea name="text" id="postText" placeholder="${esc(ph)}">${esc(d.text || '')}</textarea></div>
-    ${d.media ? `<div class="preview"><img src="${d.media}" alt=""><button type="button" class="x" data-act="clear-media">${ic('x')}</button></div>` : ''}
+    ${d.media ? `<div class="preview">${mediaHTML(d.media, true)}<button type="button" class="x" data-act="clear-media">${ic('x')}</button></div>` : ''}
     <div class="composer-foot">
       <button type="button" class="chip" data-act="add-art">${ic('palette')} ${esc(t('btn_art'))}</button>
       <label class="chip" style="margin:0">${ic('image')} ${esc(t('btn_image'))}<input type="file" accept="image/*" id="fileInput" class="hidden"></label>
+      <label class="chip" style="margin:0">${ic('play')} ${esc(t('btn_video'))}<input type="file" accept="video/*" id="videoInput" class="hidden"></label>
       <span class="muted" style="font-size:12px">${(d.text || '').length}/280</span>
       <div class="spacer"></div>
       <button type="submit" class="btn primary">${esc(t('btn_post'))}</button>
@@ -1089,7 +1098,7 @@ function postCard(p) {
     </div>
     ${g ? `<div class="post-group"><button data-act="group" data-id="${g.id}">${ic('layers')} ${esc(gname(g))}</button></div>` : ''}
     ${p.text ? `<p class="post-text">${richText(txt(p.text))}</p>` : ''}
-    ${p.media ? `<div class="post-media"><img src="${p.media}" alt="post" loading="lazy"></div>` : ''}
+    ${p.media ? `<div class="post-media">${mediaHTML(p.media, true)}</div>` : ''}
     <div class="post-stats">
       <span>${p.likes.length ? cnt(p.likes.length, 'likes', `<b>${p.likes.length}</b>`) : t('no_likes')}</span>
       <span>${cnt(p.comments.length, 'comments')}</span>
@@ -2414,9 +2423,23 @@ document.addEventListener('change', e => {
     }).catch(() => toast(t('err_img_read')));
     return;
   }
+  if (e.target.id === 'videoInput') {
+    const file = e.target.files[0]; if (!file) return;
+    if (!file.type.startsWith('video/')) { toast(t('err_image')); return; }
+    if (file.size > 6.5 * 1024 * 1024) { toast(t('err_vid_big')); e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.draft = state.draft || {}; state.draft.media = reader.result;
+      save(); render(); toast(t('ok_video'));
+    };
+    reader.onerror = () => toast(t('err_img_read'));
+    reader.readAsDataURL(file);
+    return;
+  }
   if (e.target.id === 'fileInput') {
     const file = e.target.files[0]; if (!file) return;
     if (!file.type.startsWith('image/')) { toast(t('err_image')); return; }
+    if (file.size > 8 * 1024 * 1024) { toast(t('err_image')); e.target.value = ''; return; }
     compressImage(file).then(dataUrl => {
       state.draft = state.draft || {}; state.draft.media = dataUrl;
       save(); render(); toast(t('ok_image'));
