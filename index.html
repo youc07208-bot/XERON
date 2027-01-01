@@ -352,6 +352,8 @@ button,input,textarea{font-family:inherit}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- bottom bar ---------- */
+.chat-link{color:var(--accent2);text-decoration:underline;word-break:break-all}
+.post.hl,.card.hl{outline:2px solid var(--accent);outline-offset:3px;transition:outline-color .3s}
 .bottombar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;
   background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(7,1fr);gap:0}
@@ -534,6 +536,8 @@ ar:{
   m_empty:"لا توجد أغاني بعد — شارك أغنيتك المفضلة!", m_open:"فتح رابط الأغنية ↗", m_share:"مشاركة", m_bad_audio:"اختر ملفاً صوتياً", m_big:"الملف الصوتي كبير جداً (6 ميغابايت كحد أقصى)", err_track_big:"الملف الصوتي كبير جداً (6 ميغابايت كحد أقصى)",
   st_media:"صورة أو فيديو للقصة (اختياري)", st_viewers:"من شاهد القصة", st_no_viewers:"لا مشاهدات بعد", err_media:"اختر صورة أو فيديو",
   p_cover_up:"رفع صورة من جهازك كخلفية للبروفايل", ok_cover:"تم تحديث خلفية البروفايل ", ok_avatar:"تم تحديث صورة الملف الشخصي ",
+  send_friend:"إرسال لصديق", send_friend_title:"مشاركة مع الأصدقاء", send_no_friends:"لا أصدقاء بعد — أضف صديقاً أولاً", sent_to:"تم الإرسال إلى {name}", m_cover:"صورة خلفية الأغنية (اختياري)", ok_cover_added:"تمت إضافة صورة الخلفية ", invite_sent:"تمت دعوة {name} للعب ",
+
 
   ph_post:"بماذا تفكّر يا {name}؟", ph_post_group:"اكتب في المجموعة...",
   btn_art:"خلفية", btn_image:"صورة", btn_video:"فيديو", btn_post:"نشر",
@@ -621,6 +625,8 @@ fr:{
   m_empty:"Aucune chanson — partagez votre chanson préférée !", m_open:"Ouvrir le lien ↗", m_share:"Partager", m_bad_audio:"Choisissez un fichier audio", m_big:"Fichier audio trop lourd (6 Mo max)", err_track_big:"Fichier audio trop lourd (6 Mo max)",
   st_media:"Image ou vidéo de la story (facultatif)", st_viewers:"Qui a vu la story", st_no_viewers:"Aucune vue", err_media:"Choisissez une image ou une vidéo",
   p_cover_up:"Téléverser une image comme arrière-plan du profil", ok_cover:"Arrière-plan mis à jour ", ok_avatar:"Photo de profil mise à jour ",
+  send_friend:"Envoyer à un ami", send_friend_title:"Partager avec des amis", send_no_friends:"Aucun ami — ajoutez d’abord un ami", sent_to:"Envoyé à {name}", m_cover:"Image de fond de la chanson (facultatif)", ok_cover_added:"Image de fond ajoutée ", invite_sent:"{name} a été invité à jouer ",
+
 
   ph_post:"Quoi de neuf, {name} ?", ph_post_group:"Écrire dans le groupe…",
   btn_art:"Fond", btn_image:"Image", btn_video:"Vidéo", btn_post:"Publier",
@@ -711,6 +717,8 @@ en:{
   m_empty:"No songs yet — share your favorite song!", m_open:"Open song link ↗", m_share:"Share", m_bad_audio:"Choose an audio file", m_big:"Audio file too large (6 MB max)", err_track_big:"Audio file too large (6 MB max)",
   st_media:"Story image or video (optional)", st_viewers:"Who viewed the story", st_no_viewers:"No views yet", err_media:"Choose an image or video",
   p_cover_up:"Upload an image as profile background", ok_cover:"Profile background updated ", ok_avatar:"Profile photo updated ",
+  send_friend:"Send to friend", send_friend_title:"Share with friends", send_no_friends:"No friends yet — add a friend first", sent_to:"Sent to {name}", m_cover:"Song cover image (optional)", ok_cover_added:"Cover image added ", invite_sent:"{name} was invited to play ",
+
 
   ph_post:"What’s on your mind, {name}?", ph_post_group:"Write in the group…",
   btn_art:"Background", btn_image:"Image", btn_video:"Video", btn_post:"Post",
@@ -876,7 +884,7 @@ function save() {
     localStorage.setItem(LKEY, JSON.stringify(p));
   } catch (e) {}
 }
-const KEEP = ['lang', 'theme', 'remember', 'route', 'query', 'draft', 'profileTab', 'friendsTab', 'groupsTab', 'coverDraft', 'authTab', '_chatDraft', '_avatarDraft', '_storyDraft', '_trackAudio', '_trackName'];
+const KEEP = ['lang', 'theme', 'remember', 'route', 'query', 'draft', 'profileTab', 'friendsTab', 'groupsTab', 'coverDraft', 'authTab', '_chatDraft', '_avatarDraft', '_storyDraft', '_trackAudio', '_trackName', '_trackCover'];
 function absorb(d) {
   if (!d || typeof d !== 'object') return;
   const keep = {};
@@ -1220,6 +1228,7 @@ function postCard(p) {
       <button class="${liked ? 'on' : ''}" data-act="like" data-id="${p.id}" title="${esc(t('b_like'))}"><span class="heart">${ic('heart')}</span></button>
       <button data-act="focus-comment" data-id="${p.id}" title="${esc(t('b_comment'))}">${ic('chat')}</button>
       <button data-act="share" data-id="${p.id}" title="${esc(t('b_share'))}">${ic('share')}</button>
+      <button data-act="send-friend" data-kind="post" data-id="${p.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
       <button class="save-end ${saved ? 'on save' : ''}" data-act="save" data-id="${p.id}" title="${esc(t('b_save'))}">${ic('bookmark')}</button>
     </div>
     <div class="post-stats">
@@ -1395,8 +1404,16 @@ function viewNotifications() {
 }
 
 /* ---------- messages ---------- */
+function linkify(text) {
+  return esc(text).replace(/https?:\/\/[^\s<]+/g, u => {
+    let same = false;
+    try { const x = new URL(u.replace(/&amp;/g, '&')); same = x.origin === location.origin && x.pathname === location.pathname; } catch (e) {}
+    if (same) return `<a href="${u}" class="chat-link" data-act="hash-link">${u}</a>`;
+    return `<a href="${u}" class="chat-link" target="_blank" rel="noopener">${u}</a>`;
+  });
+}
 function chatBubbles(cur, s) {
-  return cur.msgs.map(m => `<div class="bubble ${m.from === s ? 'me' : 'them'}">${m.audio ? `<audio controls preload="metadata" src="${m.audio}"></audio><div style="font-size:11px;opacity:.8">${ic('mic')} ${m.dur || 0}s</div>` : esc(m.text)}<div style="font-size:10px;opacity:.65;margin-top:3px">${clock(m.at)}</div></div>`).join('');
+  return cur.msgs.map(m => `<div class="bubble ${m.from === s ? 'me' : 'them'}">${m.audio ? `<audio controls preload="metadata" src="${m.audio}"></audio><div style="font-size:11px;opacity:.8">${ic('mic')} ${m.dur || 0}s</div>` : linkify(m.text)}<div style="font-size:10px;opacity:.65;margin-top:3px">${clock(m.at)}</div></div>`).join('');
 }
 function chatGameFor(otherId) {
   const s = state.session;
@@ -1506,6 +1523,7 @@ function viewProfile(id) {
              <button class="btn ${following ? '' : 'primary'}" data-act="follow" data-id="${u.id}">${esc(following ? t('b_unfollow') : t('b_follow'))}</button>
              <button class="btn" data-act="open-chat" data-id="${u.id}">${ic('chat')} ${esc(t('b_message'))}</button>`}
         <button class="btn" data-act="share-profile" data-id="${u.id}">${ic('link')} ${esc(t('p_share'))}</button>
+        <button class="btn" data-act="send-friend" data-kind="profile" data-id="${u.id}">${ic('send')} ${esc(t('send_friend'))}</button>
       </div>
     </div>
     <div class="tabs">
@@ -1557,6 +1575,7 @@ function viewLessons() {
           <div class="gmeta muted">${esc(a.name)} · ${timeAgo(l.createdAt)}</div>
           <div style="display:flex;gap:6px">
             <button class="btn sm primary" data-act="open-lesson" data-id="${l.id}">${esc(t('l_open'))}</button>
+            <button class="btn sm" data-act="send-friend" data-kind="lesson" data-id="${l.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
             ${l.author === state.session ? `<button class="btn sm" data-act="delete-lesson" data-id="${l.id}">${esc(t('del'))}</button>` : ''}
           </div>
         </div></div>`;
@@ -1816,20 +1835,23 @@ function viewMusic() {
     </div>
     ${list.length ? list.map(tr => {
       const a = user(tr.author);
-      return `<div class="card" style="margin-bottom:14px;padding:14px">
+      const seed = [...String(tr.id)].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7) % 100000;
+      const coverStyle = tr.cover ? `background:url('${esc(tr.cover)}') center/cover` : `background:url('${artUrl(seed)}') center/cover`;
+      return `<div class="card" data-track="${tr.id}" style="margin-bottom:14px;padding:14px">
         <div class="post-head" style="margin-bottom:10px">
           <button class="who" data-act="profile" data-id="${a.id}">${avatar(a, 36)}
             <span class="who-txt"><b>${esc(a.name)}</b><small>@${esc(a.handle)} · ${timeAgo(tr.createdAt)}</small></span></button>
           ${tr.author === state.session ? `<button class="btn sm ghost" data-act="del-track" data-id="${tr.id}">${esc(t('del'))}</button>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;flex:0 0 auto">${ic('music')}</div>
+          <div style="width:64px;height:64px;border-radius:14px;${coverStyle};background-size:cover;display:grid;place-items:center;color:#fff;flex:0 0 auto;box-shadow:0 6px 16px rgba(0,0,0,.35)">${tr.cover ? '' : `<span style="background:rgba(0,0,0,.35);border-radius:50%;padding:6px;display:grid;place-items:center">${ic('music')}</span>`}</div>
           <div style="min-width:0;flex:1"><b style="display:block;font-size:15.5px">${esc(tr.title)}</b><small class="muted">${esc(tr.artist || '')}</small></div>
         </div>
         ${tr.audio ? `<audio controls preload="metadata" src="${esc(tr.audio)}" style="width:100%;height:38px;margin-bottom:8px"></audio>` : ''}
         ${tr.url ? `<div style="margin-bottom:8px"><a href="${esc(tr.url)}" target="_blank" rel="noopener" class="link">${esc(t('m_open'))}</a></div>` : ''}
         <div class="post-actions" style="padding-top:8px">
           <button data-act="share-track" data-id="${tr.id}">${ic('share')} ${esc(t('m_share'))} (${tr.shares || 0})</button>
+          <button data-act="send-friend" data-kind="track" data-id="${tr.id}">${ic('send')} ${esc(t('send_friend'))}</button>
         </div>
       </div>`;
     }).join('') : `<div class="card empty"><div class="big">${ic('music')}</div>${esc(t('m_empty'))}</div>`}`;
@@ -1847,11 +1869,54 @@ function showTrackForm() {
         <input type="file" id="trackAudioInput" accept="audio/*" class="hidden">
       </label>
       <div id="trackAudioName" class="muted" style="font-size:12px;text-align:center"></div>
+      <label class="chip" style="justify-content:center;padding:10px;border-style:dashed;cursor:pointer">
+        ${ic('image')} ${esc(t('m_cover'))}
+        <input type="file" id="trackCoverInput" accept="image/*" class="hidden">
+      </label>
+      <div id="trackCoverPrev"></div>
       <button class="btn primary" type="submit">${esc(t('m_publish'))}</button>
     </form></div>`);
 }
-function viewGames() {
-  const builtin = BUILTIN_GAMES();
+function shareLinkFor(kind, id, gkind) {
+  const base = location.href.split('#')[0];
+  if (kind === 'post') {
+    const p = post(id);
+    return { text: p && txt(p.text) ? txt(p.text).slice(0, 80) : t('nav_home'), url: base + '#post-' + id };
+  }
+  if (kind === 'track') {
+    const tr = (state.tracks || []).find(x => x.id === id);
+    return { text: tr ? (tr.title + (tr.artist ? ' — ' + tr.artist : '')) : t('m_title'), url: base + '#track-' + id };
+  }
+  if (kind === 'game') {
+    if (gkind === 'bi') {
+      const g = BUILTIN_GAMES().find(x => x.id === id);
+      return { text: g ? t(g.tk) : t('gm_title'), url: base + '#game-bi-' + id };
+    }
+    const g = state.games.find(x => x.id === id);
+    return { text: g ? g.name : t('gm_title'), url: base + '#game-user-' + id };
+  }
+  if (kind === 'lesson') {
+    const l = state.lessons.find(x => x.id === id);
+    return { text: l ? l.title : t('nav_lessons'), url: base + '#lesson-' + id };
+  }
+  if (kind === 'profile') {
+    const u = user(id);
+    return { text: u.name + ' (@' + u.handle + ')', url: base + '#x-' + id };
+  }
+  return { text: '', url: base };
+}
+function friendPicker(title, act, attrs) {
+  const friends = (me().friends || []).map(user).filter(x => x && x.id && state.users.some(u => u.id === x.id));
+  if (!friends.length) { toast(t('send_no_friends')); return; }
+  openModal(`<div class="card" style="border:0;box-shadow:none">
+    <div class="card-title">${ic('send')} ${esc(title)}
+      <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
+    <div class="card-pad" style="display:flex;flex-direction:column;gap:8px">
+      ${friends.map(f => `<button class="person" style="width:100%;border:0;background:transparent;color:inherit;cursor:pointer;text-align:start" data-act="${act}" data-friend="${f.id}" ${attrs}>
+        ${avatar(f, 42)}<span class="txt" style="flex:1"><b>${esc(f.name)}</b><small>@${esc(f.handle)}</small></span>${ic('send')}</button>`).join('')}
+    </div></div>`);
+}
+function viewGames() {  const builtin = BUILTIN_GAMES();
   const userGames = state.games.slice().sort((a, b) => b.createdAt - a.createdAt);
   return `<div class="card" style="margin-bottom:16px">
       <div class="card-title">${ic('gamepad')} ${esc(t('gm_title'))}
@@ -1864,7 +1929,11 @@ function viewGames() {
         <div class="card-pad">
           <b class="gname">${esc(t(g.tk))}</b>
           <div class="gdesc muted">${esc(t(g.dk))}</div>
-          <button class="btn sm primary" data-act="play-game" data-id="${g.id}" data-kind="bi">▶ ${esc(t('gm_play'))}</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn sm primary" data-act="play-game" data-id="${g.id}" data-kind="bi">▶ ${esc(t('gm_play'))}</button>
+            ${g.id === 'xo' ? `<button class="btn sm" data-act="invite-game" data-id="xo">${ic('users')} ${esc(t('play_friend'))}</button>` : ''}
+            <button class="btn sm" data-act="send-friend" data-kind="game" data-gkind="bi" data-id="${g.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
+          </div>
         </div></div>`).join('')}
     </div>
     <div class="card-title" style="margin:4px 0 10px;font-size:15px;border:0;padding:0 4px">${ic('users')} ${esc(t('gm_user'))}</div>
@@ -1878,6 +1947,7 @@ function viewGames() {
           <div class="gmeta muted">${esc(a.name)} · ${timeAgo(g.createdAt)}</div>
           <div style="display:flex;gap:6px">
             <button class="btn sm primary" data-act="play-game" data-id="${g.id}" data-kind="user">▶ ${esc(t('gm_play'))}</button>
+            <button class="btn sm" data-act="send-friend" data-kind="game" data-gkind="user" data-id="${g.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
             ${g.author === state.session ? `<button class="btn sm" data-act="delete-game" data-id="${g.id}">${esc(t('del'))}</button>` : ''}
           </div>
         </div></div>`;
@@ -2148,6 +2218,48 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act, id = el.dataset.id, param = el.dataset.param;
+
+  if (act === 'hash-link') {
+    e.preventDefault();
+    const hs = (el.getAttribute('href') || '').split('#')[1] || '';
+    if (!hs) return;
+    if (decodeURIComponent(location.hash.slice(1)) === decodeURIComponent(hs)) handleHash();
+    else location.hash = hs;
+    return;
+  }
+  if (act === 'send-friend') {
+    const kind = el.dataset.kind || '', gkind = el.dataset.gkind || '';
+    friendPicker(t('send_friend_title'), 'send-friend-go', `data-kind="${esc(kind)}" data-id="${esc(id || '')}" data-gkind="${esc(gkind)}"`);
+    return;
+  }
+  if (act === 'send-friend-go') {
+    const friendId = el.dataset.friend, kind = el.dataset.kind || '', gkind = el.dataset.gkind || '';
+    const L = shareLinkFor(kind, id, gkind);
+    const text = (L.text ? L.text + '\n' : '') + L.url;
+    const r = await server('chat-send', { with: friendId, text }); if (!r) return;
+    closeModal();
+    render();
+    toast(t('sent_to', { name: user(friendId).name }));
+    return;
+  }
+  if (act === 'invite-game') {
+    friendPicker(t('play_friend'), 'invite-game-go', `data-id="${esc(id || 'xo')}"`);
+    return;
+  }
+  if (act === 'invite-game-go') {
+    const friendId = el.dataset.friend;
+    const r = await server('chat-game-start', { with: friendId }); if (!r) return;
+    const base = location.href.split('#')[0];
+    const text = t('play_friend') + '\n' + base + '#chat-' + state.session;
+    const r2 = await server('chat-send', { with: friendId, text }); if (!r2) return;
+    await server('chat-read', { with: friendId });
+    closeModal();
+    cancelRec(); cgFs = false; state._chatDraft = '';
+    state.route = { view: 'messages', param: friendId };
+    save(); render();
+    toast(t('invite_sent', { name: user(friendId).name }));
+    return;
+  }
 
   if (act === 'lang-menu') { showLangMenu(); return; }
   if (act === 'set-lang') {
@@ -2445,7 +2557,7 @@ document.addEventListener('click', async e => {
     render(); toast(t('l_deleted')); return;
   }
 
-  if (act === 'new-track') { state._trackAudio = null; state._trackName = ''; showTrackForm(); return; }
+  if (act === 'new-track') { state._trackAudio = null; state._trackName = ''; state._trackCover = null; showTrackForm(); return; }
   if (act === 'del-track') {
     const r = await server('track-delete', { id }); if (!r) return;
     render(); toast(t('m_deleted')); return;
@@ -2483,6 +2595,7 @@ document.addEventListener('submit', async e => {
       state.remember = true; state.route = { view: 'home', param: null };
       state.profileTab = 'posts'; state.friendsTab = 'all'; state.draft = null;
       save(); render(); toast(t('auth_welcome', { name }));
+      handleHash();
     } catch (er) { onApiError(er); }
     finally { if (btn) btn.disabled = false; }
     return;
@@ -2502,6 +2615,7 @@ document.addEventListener('submit', async e => {
       save(); render();
       const wu = state.users.find(u => u.id === state.session);
       toast(t('auth_welcome', { name: wu ? wu.name : '' }));
+      handleHash();
     } catch (er) { onApiError(er); }
     finally { if (btn) btn.disabled = false; }
     return;
@@ -2580,9 +2694,10 @@ document.addEventListener('submit', async e => {
     if (!title) { toast(t('err_empty')); return; }
     const payload = { title, artist: (fd.get('artist') || '').trim(), url: (fd.get('url') || '').trim() };
     if (state._trackAudio) payload.audio = state._trackAudio;
+    if (state._trackCover) payload.cover = state._trackCover;
     const r = await server('track-create', payload);
     if (!r) return;
-    state._trackAudio = null;
+    state._trackAudio = null; state._trackName = ''; state._trackCover = null;
     closeModal(); render(); toast(t('m_published')); return;
   }
   if (f.dataset.form === 'lesson') {
@@ -2669,6 +2784,17 @@ document.addEventListener('change', async e => {
     }).catch(() => toast(t('err_img_read')));
     return;
   }
+  if (e.target.id === 'trackCoverInput') {
+    const file = e.target.files[0]; if (!file) return;
+    if (!file.type.startsWith('image/')) { toast(t('err_image')); e.target.value = ''; return; }
+    compressImage(file, 600).then(dataUrl => {
+      state._trackCover = dataUrl;
+      const prev = $('#trackCoverPrev');
+      if (prev) prev.innerHTML = `<div style="display:flex;justify-content:center"><img src="${esc(dataUrl)}" style="width:100%;max-width:220px;border-radius:14px;display:block"></div>`;
+      toast(t('ok_cover_added'));
+    }).catch(() => toast(t('err_img_read')));
+    return;
+  }
   if (e.target.id === 'trackAudioInput') {
     const file = e.target.files[0]; if (!file) return;
     if (!file.type.startsWith('audio/')) { toast(t('m_bad_audio')); e.target.value = ''; return; }
@@ -2750,6 +2876,66 @@ function compressImage(file, max = 1000) {
   });
 }
 
+/* ---------- deep links (#post-ID, #track-ID, #game-bi-ID, #lesson-ID, #x-ID, #chat-ID) ---------- */
+function handleHash() {
+  const h = decodeURIComponent((location.hash || '').slice(1)).trim();
+  if (!h || !state.session) return false;
+  let m;
+  if ((m = h.match(/^post-(.+)$/))) {
+    const id = m[1];
+    if (!post(id)) { toast(t('err_notfound')); return false; }
+    go('home');
+    setTimeout(() => {
+      const el = document.querySelector(`.post[data-post="${id}"]`);
+      if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 2000); }
+    }, 80);
+    return true;
+  }
+  if ((m = h.match(/^track-(.+)$/))) {
+    const id = m[1];
+    if (!(state.tracks || []).some(x => x.id === id)) { toast(t('err_notfound')); return false; }
+    go('music');
+    setTimeout(() => {
+      const el = document.querySelector(`[data-track="${id}"]`);
+      if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 2000); }
+    }, 80);
+    return true;
+  }
+  if ((m = h.match(/^game-(bi|user)-(.+)$/))) {
+    const kind = m[1], id = m[2];
+    if (!gameData(id, kind)) { toast(t('err_notfound')); return false; }
+    go('games');
+    setTimeout(() => playGame(id, kind), 100);
+    return true;
+  }
+  if ((m = h.match(/^lesson-(.+)$/))) {
+    const id = m[1];
+    if (!state.lessons.some(x => x.id === id)) { toast(t('err_notfound')); return false; }
+    go('lesson', id);
+    return true;
+  }
+  if ((m = h.match(/^x-(.+)$/))) {
+    const id = m[1];
+    if (!state.users.some(u => u.id === id)) { toast(t('err_notfound')); return false; }
+    go('profile', id);
+    return true;
+  }
+  if ((m = h.match(/^chat-(.+)$/))) {
+    const id = m[1];
+    if (id === state.session) { state.route = { view: 'messages', param: null }; save(); render(); return true; }
+    if (!state.users.some(u => u.id === id)) { toast(t('err_notfound')); return false; }
+    (async () => {
+      cancelRec(); cgFs = false; state._chatDraft = '';
+      await server('chat-read', { with: id });
+      state.route = { view: 'messages', param: id };
+      save(); render();
+    })();
+    return true;
+  }
+  return false;
+}
+window.addEventListener('hashchange', () => { handleHash(); });
+
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeOverlays();
@@ -2769,6 +2955,7 @@ document.addEventListener('keydown', e => {
   if (!state.session) state.authTab = state.users.length ? 'login' : 'signup';
   if (state.route.view === 'profile' && state.route.param && !state.users.some(u => u.id === state.route.param)) state.route.param = state.session;
   render();
+  handleHash();
   connectEvents();
 })();
 </script>
