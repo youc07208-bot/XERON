@@ -86,8 +86,9 @@ button,input,textarea{font-family:inherit}
 
 /* ---------- avatar ---------- */
 .avatar{--s:44px;width:var(--s);height:var(--s);border-radius:50%;flex:0 0 auto;
-  background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;overflow:hidden;
   font-weight:800;font-size:calc(var(--s)*.36);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);user-select:none}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 
 /* ---------- stories ---------- */
 .stories{display:flex;gap:12px;overflow-x:auto;padding:14px;scrollbar-width:none}
@@ -424,7 +425,7 @@ ar:{
   auth_no_accounts:"لا يوجد حسابات بعد — أنشئ أول حساب.",
   auth_accounts:"حسابات مسجّلة على الموقع (اضغط لملء اسم المستخدم)",
   err_credentials:"اسم المستخدم أو كلمة المرور غير صحيحة", err_handle_taken:"اسم المستخدم مستخدم بالفعل",
-  err_short_pw:"كلمة المرور قصيرة جداً (4 أحرف على الأقل)",
+  err_short_pw:"كلمة المرور قصيرة جداً (4 أحرف على الأقل)", err_bad_pw:"كلمة المرور الحالية غير صحيحة",
   auth_hint:"كل من يسجّل هنا يصبح عضواً حقيقياً في Xeron ويرى منشوراتك ورسائلك فوراً من أي جهاز.",
   home_hint:"أنشئ حسابات أخرى وسجّل الدخول بها لتجربة الإعجابات والتعليقات وطلبات الصداقة الحقيقية بينها.",
   msg_no_people:"لا يوجد مستخدمون آخرون بعد", n_group_join:"{name} انضم إلى مجموعتك «{group}»", n_game:"{name} يريد اللعب معك في المحادثة",
@@ -473,7 +474,7 @@ ar:{
   n_friend:"{name} أرسل لك طلب صداقة", n_friend_accept:"{name} قبل طلب صداقتك",
   msg_title:"الرسائل", msg_start:"ابدأ محادثة", ph_message:"اكتب رسالة...", msg_typing:"يكتب...",
   msg_empty:"لا محادثات بعد", msg_hello:"مرحباً! ", msg_welcome:"أهلاً {name}! سعيد بانضمامك إلى Xeron ",
-  p_edit:"تعديل الملف", p_share:"مشاركة الملف", p_posts:"المنشورات", p_media:"الوسائط", p_likes:"المعجب بها",
+  p_edit:"تعديل الملف", p_avatar:"صورة الملف الشخصي", p_pw_cur:"كلمة المرور الحالية", p_pw_new:"كلمة المرور الجديدة (اتركها فارغة لعدم التغيير)", p_share:"مشاركة الملف", p_posts:"المنشورات", p_media:"الوسائط", p_likes:"المعجب بها",
   p_followers:"متابع", p_following:"يتابع", p_no_bio:"لا توجد نبذة بعد.", p_verified:"موثّق",
   p_edit_title:"تعديل الملف الشخصي", p_cover:"خلفية الملف", p_cover_random:"عشوائية",
   p_no_posts:"لا منشورات هنا", p_no_media:"لا وسائط", p_no_liked:"لا إعجابات", ok_profile:"تم تحديث الملف ",
@@ -505,7 +506,7 @@ fr:{
   auth_no_accounts:"Aucun compte pour l’instant — créez le premier.",
   auth_accounts:"Comptes inscrits sur le site (cliquez pour remplir le nom d’utilisateur)",
   err_credentials:"Nom d’utilisateur ou mot de passe incorrect", err_handle_taken:"Ce nom d’utilisateur est déjà pris",
-  err_short_pw:"Mot de passe trop court (4 caractères min.)",
+  err_short_pw:"Mot de passe trop court (4 caractères min.)", err_bad_pw:"Mot de passe actuel incorrect",
   auth_hint:"Chaque personne qui s’inscrit rejoint réellement Xeron et voit vos publications et messages instantanément, depuis n’importe quel appareil.",
   home_hint:"Créez d’autres comptes pour tester likes, commentaires et demandes d’ami réels entre eux.",
   msg_no_people:"Aucun autre utilisateur pour l’instant", n_group_join:"{name} a rejoint votre groupe « {group} »", n_game:"{name} veut jouer avec vous dans le chat",
@@ -556,7 +557,7 @@ fr:{
   n_friend_accept:"{name} a accepté votre demande d’ami",
   msg_title:"Messages", msg_start:"Démarrer la conversation", ph_message:"Écrire un message…", msg_typing:"écrit…",
   msg_empty:"Aucune conversation", msg_hello:"Salut ! ", msg_welcome:"Bienvenue {name} ! Ravi de vous accueillir sur Xeron ",
-  p_edit:"Modifier le profil", p_share:"Partager le profil", p_posts:"Publications", p_media:"Médias",
+  p_edit:"Modifier le profil", p_avatar:"Photo de profil", p_pw_cur:"Mot de passe actuel", p_pw_new:"Nouveau mot de passe (laisser vide pour ne pas changer)", p_share:"Partager le profil", p_posts:"Publications", p_media:"Médias",
   p_likes:"Aimées", p_followers:"Abonnés", p_following:"Abonnements", p_no_bio:"Pas encore de bio.",
   p_verified:"Vérifié", p_edit_title:"Modifier le profil", p_cover:"Arrière-plan du profil", p_cover_random:"Aléatoire",
   p_no_posts:"Aucune publication ici", p_no_media:"Aucun média", p_no_liked:"Aucune publication aimée",
@@ -589,7 +590,7 @@ en:{
   auth_no_accounts:"No accounts yet — create the first one.",
   auth_accounts:"Accounts registered on the site (click to fill the username)",
   err_credentials:"Wrong username or password", err_handle_taken:"Username already taken",
-  err_short_pw:"Password too short (min 4 characters)",
+  err_short_pw:"Password too short (min 4 characters)", err_bad_pw:"Current password is incorrect",
   auth_hint:"Everyone who signs up really joins Xeron and sees your posts and messages instantly, from any device.",
   home_hint:"Create other accounts to test real likes, comments and friend requests between them.",
   msg_no_people:"No other users yet", n_group_join:"{name} joined your group “{group}”", n_game:"{name} wants to play with you in chat",
@@ -638,7 +639,7 @@ en:{
   n_friend:"{name} sent you a friend request", n_friend_accept:"{name} accepted your friend request",
   msg_title:"Messages", msg_start:"Start a conversation", ph_message:"Write a message…", msg_typing:"typing…",
   msg_empty:"No conversations", msg_hello:"Hi there! ", msg_welcome:"Welcome {name}! Great to have you on Xeron ",
-  p_edit:"Edit profile", p_share:"Share profile", p_posts:"Posts", p_media:"Media", p_likes:"Liked",
+  p_edit:"Edit profile", p_avatar:"Profile photo", p_pw_cur:"Current password", p_pw_new:"New password (leave empty to keep current)", p_share:"Share profile", p_posts:"Posts", p_media:"Media", p_likes:"Liked",
   p_followers:"Followers", p_following:"Following", p_no_bio:"No bio yet.", p_verified:"Verified",
   p_edit_title:"Edit profile", p_cover:"Profile background", p_cover_random:"Random",
   p_no_posts:"No posts here", p_no_media:"No media", p_no_liked:"No liked posts",
@@ -723,7 +724,8 @@ function richText(text) {
   return h.replace(/\n/g, '<br>');
 }
 function avatar(u, size = 44) {
-  return `<span class="avatar" style="--s:${size}px;--c1:${u.c1};--c2:${u.c2}">${esc(initials(u.name))}</span>`;
+  const inner = u && u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : esc(initials(u.name));
+  return `<span class="avatar" style="--s:${size}px;--c1:${u.c1};--c2:${u.c2}">${inner}</span>`;
 }
 let toastTimer;
 function toast(msg) {
@@ -759,7 +761,7 @@ function save() {
     localStorage.setItem(LKEY, JSON.stringify(p));
   } catch (e) {}
 }
-const KEEP = ['lang', 'theme', 'remember', 'route', 'query', 'draft', 'profileTab', 'friendsTab', 'groupsTab', 'coverDraft', 'authTab', '_chatDraft'];
+const KEEP = ['lang', 'theme', 'remember', 'route', 'query', 'draft', 'profileTab', 'friendsTab', 'groupsTab', 'coverDraft', 'authTab', '_chatDraft', '_avatarDraft'];
 function absorb(d) {
   if (!d || typeof d !== 'object') return;
   const keep = {};
@@ -770,7 +772,7 @@ function absorb(d) {
   if (!THEMES[state.theme]) state.theme = 'dark';
   if (state.session && !state.users.some(u => u.id === state.session)) state.session = null;
 }
-const ERRMAP = { credentials: 'err_credentials', handle_taken: 'err_handle_taken', short_pw: 'err_short_pw', handle: 'err_handle',
+const ERRMAP = { credentials: 'err_credentials', handle_taken: 'err_handle_taken', short_pw: 'err_short_pw', bad_pw: 'err_bad_pw', handle: 'err_handle',
   empty: 'err_empty', long: 'err_long', image: 'err_image', mic: 'err_mic', forbidden: 'err_forbidden', notfound: 'err_notfound',
   big: 'err_long', json: 'err_net', server: 'err_net', auth: 'err_session',
   turn: 'err_turn', cell: 'err_cell', ended: 'err_ended' };
@@ -1050,7 +1052,7 @@ function viewHome() {
         ${stories.map(s => {
           const a = user(s.author);
           return `<button class="story" data-act="story" data-id="${s.id}">
-            <div class="ring"><span style="background:linear-gradient(135deg,${s.c1},${s.c2})">${esc(initials(a.name))}</span></div>
+            <div class="ring"><span style="${a.avatar ? `background:url('${esc(a.avatar)}') center/cover` : `background:linear-gradient(135deg,${s.c1},${s.c2})`}">${a.avatar ? '' : esc(initials(a.name))}</span></div>
             <small>${esc(a.name.split(' ')[0])}</small></button>`;
         }).join('')}
       </div>
@@ -1903,14 +1905,22 @@ function coverPickerHTML() {
 function showEditProfile() {
   const u = me();
   if (!state.coverDraft) state.coverDraft = JSON.parse(JSON.stringify(u.cover || { k: 0 }));
+  const avSrc = state._avatarDraft !== undefined ? state._avatarDraft : (u.avatar || null);
   openModal(`<div class="card" style="border:0;box-shadow:none">
     <div class="card-title">${ic('pencil')} ${esc(t('p_edit_title'))}
       <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
     <form class="card-pad" data-form="profile" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="avatar" id="avatarPrev" style="--s:64px;--c1:${u.c1};--c2:${u.c2}">${avSrc ? `<img src="${esc(avSrc)}" alt="">` : esc(initials(u.name))}</span>
+        <label class="btn sm" style="margin:0">${ic('image')} ${esc(t('p_avatar'))}<input type="file" accept="image/*" id="avatarInput" class="hidden"></label>
+        <button type="button" class="btn sm" data-act="avatar-remove"${avSrc ? '' : ' disabled'}>${esc(t('del'))}</button>
+      </div>
       <input class="field" name="name" value="${esc(u.name)}" placeholder="${esc(t('f_name'))}" required maxlength="40">
       <input class="field" name="handle" value="${esc(u.handle)}" placeholder="${esc(t('f_handle'))}" required maxlength="20" pattern="[A-Za-z0-9_]+" dir="ltr">
       <textarea class="field" name="bio" rows="2" maxlength="90" placeholder="${esc(t('f_bio'))}">${esc(txt(u.bio))}</textarea>
       ${coverPickerHTML()}
+      <input class="field" name="curPw" type="password" placeholder="${esc(t('p_pw_cur'))}" autocomplete="current-password" dir="ltr">
+      <input class="field" name="newPw" type="password" placeholder="${esc(t('p_pw_new'))}" autocomplete="new-password" minlength="4" dir="ltr">
       <button class="btn primary" type="submit">${esc(t('saveChanges'))}</button>
     </form></div>`);
 }
@@ -2136,7 +2146,12 @@ document.addEventListener('click', async e => {
   if (act === 'clear-media') { if (state.draft) state.draft.media = null; save(); render(); return; }
 
   /* --- profile / covers --- */
-  if (act === 'edit-profile') { state.coverDraft = null; showEditProfile(); return; }
+  if (act === 'edit-profile') { state.coverDraft = null; state._avatarDraft = undefined; showEditProfile(); return; }
+  if (act === 'avatar-remove') {
+    state._avatarDraft = null;
+    const prev = document.querySelector('#avatarPrev'); if (prev) prev.innerHTML = esc(initials(me().name));
+    el.disabled = true; return;
+  }
   if (act === 'change-cover') { showCoverModal(); return; }
   if (act === 'pick-cover') {
     if (id === 'art') state.coverDraft = { art: (Date.now() % 99991) + rndInt(5000) };
@@ -2300,9 +2315,15 @@ document.addEventListener('submit', async e => {
     if (!name || !handle) { toast(t('err_empty')); return; }
     const payload = { name, handle, bio: (fd.get('bio') || '').trim() };
     if (state.coverDraft) payload.cover = state.coverDraft;
+    if (state._avatarDraft !== undefined) payload.avatar = state._avatarDraft;
+    const newPw = (fd.get('newPw') || '').trim(), curPw = fd.get('curPw') || '';
+    if (newPw) {
+      if (newPw.length < 4) { toast(t('err_short_pw')); return; }
+      payload.newPw = newPw; payload.curPw = curPw;
+    }
     const r = await server('profile-save', payload);
     if (!r) return;
-    state.coverDraft = null;
+    state.coverDraft = null; state._avatarDraft = undefined;
     closeModal(); render(); toast(t('ok_profile')); return;
   }
 
@@ -2382,6 +2403,17 @@ document.addEventListener('input', e => {
 });
 
 document.addEventListener('change', e => {
+  if (e.target.id === 'avatarInput') {
+    const file = e.target.files[0]; if (!file) return;
+    if (!file.type.startsWith('image/')) { toast(t('err_image')); return; }
+    compressImage(file, 400).then(dataUrl => {
+      state._avatarDraft = dataUrl;
+      const prev = document.querySelector('#avatarPrev');
+      if (prev) prev.innerHTML = `<img src="${esc(dataUrl)}" alt="">`;
+      const rm = document.querySelector('[data-act="avatar-remove"]'); if (rm) rm.disabled = false;
+    }).catch(() => toast(t('err_img_read')));
+    return;
+  }
   if (e.target.id === 'fileInput') {
     const file = e.target.files[0]; if (!file) return;
     if (!file.type.startsWith('image/')) { toast(t('err_image')); return; }
