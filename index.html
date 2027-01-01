@@ -850,7 +850,7 @@ function connectEvents() {
     events.onmessage = e => {
       sseLast = Date.now(); sseAlive = true;
       let d = null; try { d = JSON.parse(e.data); } catch (er) {}
-      if (d && d.type === 'tick') return;
+      if (d && (d.type === 'tick' || d.type === 'hello')) return;
       clearTimeout(pullTimer); pullTimer = setTimeout(() => pull(false), 180);
     };
     events.onerror = () => { /* browser auto-reconnects */ };
