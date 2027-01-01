@@ -605,6 +605,20 @@ function serveIndex(req, res) {
     res.end(buf);
   });
 }
+function serveRootFile(res, name, type, cache) {
+  const file = path.join(ROOT, name);
+  if (!fs.existsSync(file)) { res.writeHead(404); return res.end(); }
+  const buf = fs.readFileSync(file);
+  res.writeHead(200, { 'Content-Type': type, 'Content-Length': buf.length, 'Cache-Control': cache || 'no-cache' });
+  res.end(buf);
+}
+const ROOT_STATIC = {
+  '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json; charset=utf-8', 'no-cache'],
+  '/sw.js': ['sw.js', 'application/javascript; charset=utf-8', 'no-cache'],
+  '/icon-192.png': ['icon-192.png', 'image/png', 'public, max-age=86400'],
+  '/icon-512.png': ['icon-512.png', 'image/png', 'public, max-age=86400'],
+  '/icon-180.png': ['icon-180.png', 'image/png', 'public, max-age=86400']
+};
 function serveUpload(req, res, name) {
   if (!/^[A-Za-z0-9_.\-]+$/.test(name)) return json(res, 404, { error: 'notfound' });
   const file = path.join(UPLOAD_DIR, name);
@@ -639,6 +653,7 @@ const server = http.createServer(async (req, res) => {
   try {
     /* ---- static ---- */
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) return serveIndex(req, res);
+    if (req.method === 'GET' && ROOT_STATIC[pathname]) { const [f, type, cache] = ROOT_STATIC[pathname]; return serveRootFile(res, f, type, cache); }
     if (req.method === 'GET' && pathname === '/favicon.ico') { res.writeHead(204); return res.end(); }
     if (req.method === 'GET' && pathname.startsWith('/uploads/')) return serveUpload(req, res, pathname.slice('/uploads/'.length));
 
