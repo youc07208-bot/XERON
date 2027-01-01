@@ -364,6 +364,20 @@ function doAct(user, body) {
       const c = validCover(body.cover);
       if (c) me.cover = c;
     }
+    if (body.avatar !== undefined) {
+      if (body.avatar === null || body.avatar === '') me.avatar = null;
+      else {
+        const saved = saveDataUrl(body.avatar, 'image');
+        if (!saved) throw new Error('image');
+        me.avatar = saved;
+      }
+    }
+    if (body.newPw !== undefined && body.newPw !== '') {
+      const np = String(body.newPw);
+      if (np.length < 4) throw new Error('short_pw');
+      if (!checkPw(body.curPw || '', me.pw)) throw new Error('bad_pw');
+      me.pw = hashPw(np);
+    }
   }
 
   /* ---------- lessons / games ---------- */
