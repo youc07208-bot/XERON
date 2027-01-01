@@ -1,0 +1,13 @@
+{
+  "name": "xeron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xeron — Arabic-first social network (Node server, zero dependencies)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
