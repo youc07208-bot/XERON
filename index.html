@@ -229,6 +229,10 @@ button,input,textarea{font-family:inherit}
 .cg-cell.o{color:#fb7185}
 .cg-cell.win{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
 @media (max-width:640px){.cg-board{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px)}.cg-cell{font-size:24px}}
+.cg.fs{position:fixed;inset:0;z-index:150;margin:0;border:0;border-radius:0;background:var(--bg);overflow:auto;justify-content:center;animation:none}
+.cg.fs .cg-head,.cg.fs .cg-status{max-width:560px;width:100%}
+.cg.fs .cg-board{grid-template-columns:repeat(3,min(22vw,120px));grid-template-rows:repeat(3,min(22vw,120px));gap:8px}
+.cg.fs .cg-cell{font-size:min(10vw,52px);border-radius:16px}
 
 /* ---------- empty ---------- */
 .empty{padding:46px 20px;text-align:center;color:var(--muted)}
@@ -305,6 +309,7 @@ button,input,textarea{font-family:inherit}
   border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);animation:pop .2s ease}
 .game-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700}
 .game-view .frame{flex:1;border-radius:0;background:#0b1220}
+.game-view.fs{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;border:0;border-radius:0;z-index:3;animation:none}
 .bubble audio{display:block;max-width:230px;width:100%;height:38px;margin:2px 0}
 .rec-bar{position:absolute;bottom:64px;inset-inline-start:14px;background:var(--panel);border:1px solid var(--line);
   border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--like);box-shadow:var(--shadow);z-index:5}
@@ -398,7 +403,9 @@ const ICO = {
   xo: '<path d="M4 4.2 11 11.2M11 4.2 4 11.2"/><circle cx="16.8" cy="16.8" r="3.7"/>',
   cards: '<rect x="4" y="6.8" width="10.8" height="13.2" rx="2.4"/><path d="M8.4 3.8h9.2A2.4 2.4 0 0 1 20 6.2v10"/>',
   snake: '<path d="M5 19h8.4a3.9 3.9 0 0 0 0-7.8H9.2a3.4 3.4 0 0 1 0-6.8h7.6"/><circle cx="18.6" cy="4.4" r="1.5" fill="currentColor" stroke="none"/>',
-  hammer: '<path d="M13.2 5.4 19 11.2"/><path d="M11.6 6.2 14 3.8l6.2 6.2-2.4 2.4z"/><path d="M12.6 11.8 4 20.4"/>'
+  hammer: '<path d="M13.2 5.4 19 11.2"/><path d="M11.6 6.2 14 3.8l6.2 6.2-2.4 2.4z"/><path d="M12.6 11.8 4 20.4"/>',
+  expand: '<path d="M9 4H4v5"/><path d="M4 4l6 6"/><path d="M15 20h5v-5"/><path d="M20 20l-6-6"/>',
+  shrink: '<path d="M4 9h5V4"/><path d="M9 9 4 4"/><path d="M20 15h-5v5"/><path d="M15 15l5 5"/>'
 };
 function ic(name, cls = '') { return `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[name] || ''}</svg>`; }
 
@@ -429,7 +436,7 @@ ar:{
   l_empty:"لا دروس بعد — انشر أول درس HTML!", l_open:"فتح الدرس", l_preview:"المعاينة", l_source:"الكود",
   l_copied:"تم النسخ ", l_deleted:"تم الحذف",
   gm_title:"الألعاب", gm_new:"نشر لعبة", gm_new_title:"لعبة جديدة (HTML)", gm_name:"اسم اللعبة", gm_desc:"وصف قصير",
-  gm_ph:"اكتب كود HTML للعبة هنا...", gm_publish:"نشر اللعبة", gm_published:"تم نشر اللعبة ", gm_play:"العب", gm_empty:"لا ألعاب للمستخدمين بعد — انشر أول لعبة HTML!",
+  gm_ph:"اكتب كود HTML للعبة هنا...", gm_publish:"نشر اللعبة", gm_published:"تم نشر اللعبة ", gm_play:"العب", gm_fs:"ملء الشاشة", gm_empty:"لا ألعاب للمستخدمين بعد — انشر أول لعبة HTML!",
   gm_builtin:"ألعاب جاهزة", gm_user:"ألعاب المستخدمين",
   game_xo:"إكس أو", game_xo_d:"ثلاثة في صف — ضد الحاسوب",
   game_mem:"لعبة الذاكرة", game_mem_d:"اقلب البطاقات واعثر على الأزواج",
@@ -510,7 +517,7 @@ fr:{
   l_published:"Cours publié ", l_empty:"Aucun cours — publiez le premier cours HTML !", l_open:"Ouvrir le cours",
   l_preview:"Aperçu", l_source:"Code", l_copied:"Copié ", l_deleted:"Supprimé",
   gm_title:"Jeux", gm_new:"Publier un jeu", gm_new_title:"Nouveau jeu (HTML)", gm_name:"Nom du jeu", gm_desc:"Description courte",
-  gm_ph:"Écrivez le code HTML du jeu ici…", gm_publish:"Publier le jeu", gm_published:"Jeu publié ", gm_play:"Jouer", gm_empty:"Aucun jeu publié — publiez le premier jeu HTML !",
+  gm_ph:"Écrivez le code HTML du jeu ici…", gm_publish:"Publier le jeu", gm_published:"Jeu publié ", gm_play:"Jouer", gm_fs:"Plein écran", gm_empty:"Aucun jeu publié — publiez le premier jeu HTML !",
   gm_builtin:"Jeux intégrés", gm_user:"Jeux des utilisateurs",
   game_xo:"Morpion", game_xo_d:"Trois alignés — contre l’ordinateur",
   game_mem:"Memory", game_mem_d:"Retournez les cartes et trouvez les paires",
@@ -594,7 +601,7 @@ en:{
   l_published:"Lesson published ", l_empty:"No lessons yet — publish the first HTML lesson!", l_open:"Open lesson",
   l_preview:"Preview", l_source:"Source", l_copied:"Copied ", l_deleted:"Deleted",
   gm_title:"Games", gm_new:"Publish game", gm_new_title:"New game (HTML)", gm_name:"Game name", gm_desc:"Short description",
-  gm_ph:"Write the game’s HTML code here…", gm_publish:"Publish game", gm_published:"Game published ", gm_play:"Play", gm_empty:"No user games yet — publish the first HTML game!",
+  gm_ph:"Write the game’s HTML code here…", gm_publish:"Publish game", gm_published:"Game published ", gm_play:"Play", gm_fs:"Fullscreen", gm_empty:"No user games yet — publish the first HTML game!",
   gm_builtin:"Built-in games", gm_user:"User games",
   game_xo:"Tic-Tac-Toe", game_xo_d:"Three in a row — vs computer",
   game_mem:"Memory", game_mem_d:"Flip cards and find the pairs",
@@ -1266,6 +1273,7 @@ function chatGameFor(otherId) {
   const s = state.session;
   return (state.chatGames || []).find(g => g.users.includes(s) && g.users.includes(otherId));
 }
+let cgFs = false;
 function chatGameHTML(other) {
   const s = state.session, g = chatGameFor(other.id);
   if (!g) return '';
@@ -1283,9 +1291,10 @@ function chatGameHTML(other) {
     const win = g.line && g.line.includes(i) ? ' win' : '';
     cells.push(`<button class="cg-cell ${c}${win}" data-act="cg-move" data-id="${g.id}" data-cell="${i}"${dis}>${c ? c.toUpperCase() : ''}</button>`);
   }
-  return `<div class="cg">
+  return `<div class="cg${cgFs ? ' fs' : ''}">
     <div class="cg-head">${ic('xo')} <b>${esc(t('cg_title'))}</b>
       <span class="cg-marks">${esc(first(me()))} (${myMark.toUpperCase()}) · ${esc(first(other))} (${theirMark.toUpperCase()})</span>
+      <button class="icon-btn" style="width:30px;height:30px" data-act="cg-fs" title="${esc(t('gm_fs'))}">${ic(cgFs ? 'shrink' : 'expand')}</button>
       <button class="btn sm" data-act="cg-close" data-id="${g.id}">${esc(t('cg_close'))}</button></div>
     <div class="cg-status${myTurn ? ' me' : ''}">${esc(st)}</div>
     <div class="cg-board">${cells.join('')}</div>
@@ -1386,10 +1395,23 @@ function viewSaved() {
 }
 
 /* ---------- lessons (HTML) ---------- */
+function stripCodeFences(html) {
+  let s = String(html || '').trim();
+  s = s.replace(/^```[a-zA-Z0-9_-]*[ \t]*\r?\n?/, '');
+  s = s.replace(/\r?\n?```[ \t]*$/, '');
+  return s.trim();
+}
+/* sandboxed frames have an opaque origin, so localStorage/sessionStorage throw;
+   provide a safe in-memory fallback so user games/lessons that use them still run */
+const FRAME_SHIM = '<script>(function(){function mk(){var m={};var o={getItem:function(n){n=String(n);return Object.prototype.hasOwnProperty.call(m,n)?m[n]:null},setItem:function(n,v){m[String(n)]=String(v)},removeItem:function(n){delete m[String(n)]},clear:function(){for(var k in m)delete m[k]},key:function(i){i=+i;var ks=Object.keys(m);return i>=0&&i<ks.length?ks[i]:null}};Object.defineProperty(o,"length",{get:function(){return Object.keys(m).length}});return o;}try{window.localStorage.getItem("x");}catch(e){try{Object.defineProperty(window,"localStorage",{value:mk(),configurable:true,writable:true});}catch(_){}}try{window.sessionStorage.getItem("x");}catch(e){try{Object.defineProperty(window,"sessionStorage",{value:mk(),configurable:true,writable:true});}catch(_){}}})();<\/script>';
 function frameDoc(html) {
-  const h = String(html || '');
-  if (/<!doctype/i.test(h) || /<html[\s>]/i.test(h)) return h;
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#111;padding:16px;line-height:1.6}</style></head><body>${h}</body></html>`;
+  const h = stripCodeFences(html);
+  if (/<!doctype/i.test(h) || /<html[\s>]/i.test(h)) {
+    if (/<head[^>]*>/i.test(h)) return h.replace(/<head[^>]*>/i, m => m + FRAME_SHIM);
+    if (/<html[^>]*>/i.test(h)) return h.replace(/<html[^>]*>/i, m => m + FRAME_SHIM);
+    return FRAME_SHIM + h;
+  }
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${FRAME_SHIM}<style>body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#111;padding:16px;line-height:1.6}</style></head><body>${h}</body></html>`;
 }
 function viewLessons() {
   const list = state.lessons.slice().sort((a, b) => b.createdAt - a.createdAt);
@@ -1713,7 +1735,8 @@ function playGame(id, kind) {
   const g = gameData(id, kind); if (!g) return;
   openModal(`<div class="game-view">
     <div class="game-head">${ic(g.icon)} <span>${esc(g.name)}</span>
-      <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
+      <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="game-fs" title="${esc(t('gm_fs'))}">${ic('expand')}</button>
+      <button class="icon-btn" style="width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
     <iframe class="frame" sandbox="allow-scripts" srcdoc="${esc(frameDoc(g.html))}"></iframe></div>`);
 }
 
@@ -2133,6 +2156,7 @@ document.addEventListener('click', async e => {
   /* --- chats --- */
   if (act === 'open-chat') {
     cancelRec();
+    cgFs = false;
     state._chatDraft = '';
     const r = await server('chat-read', { with: id }); if (!r) return;
     state.route = { view: 'messages', param: id };
@@ -2155,9 +2179,11 @@ document.addEventListener('click', async e => {
     render(); return;
   }
   if (act === 'cg-close') {
+    cgFs = false;
     const r = await server('chat-game-close', { id }); if (!r) return;
     render(); return;
   }
+  if (act === 'cg-fs') { cgFs = !cgFs; render(); return; }
   if (act === 'rec-toggle') {
     const f = el.closest('form');
     const withId = f && f.dataset.with;
@@ -2183,6 +2209,13 @@ document.addEventListener('click', async e => {
   /* --- games --- */
   if (act === 'new-game') { showGameForm(); return; }
   if (act === 'play-game') { playGame(id, el.dataset.kind); return; }
+  if (act === 'game-fs') {
+    const gv = document.querySelector('.game-view'); if (!gv) return;
+    const on = gv.classList.toggle('fs');
+    el.innerHTML = ic(on ? 'shrink' : 'expand');
+    el.title = t('gm_fs');
+    return;
+  }
   if (act === 'delete-game') {
     const r = await server('game-delete', { id }); if (!r) return;
     render(); toast(t('l_deleted')); return;
