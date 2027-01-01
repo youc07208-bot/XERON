@@ -65,25 +65,28 @@ const findGroup = id => db.groups.find(g => g.id === id);
 /* ============================ uploads ============================ */
 const MIME_EXT = {
   'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif',
-  'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/mpeg': 'mp3', 'audio/wav': 'wav'
+  'audio/webm': 'weba', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/mpeg': 'mp3', 'audio/wav': 'wav',
+  'video/mp4': 'mp4', 'video/webm': 'webm', 'video/ogg': 'ogv', 'video/quicktime': 'mov'
 };
 const EXT_MIME = {
   jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif',
-  webm: 'audio/webm', m4a: 'audio/mp4', ogg: 'audio/ogg', mp3: 'audio/mpeg', wav: 'audio/wav'
+  webm: 'video/webm', weba: 'audio/webm', m4a: 'audio/mp4', ogg: 'audio/ogg', mp3: 'audio/mpeg', wav: 'audio/wav',
+  mp4: 'video/mp4', ogv: 'video/ogg', mov: 'video/quicktime'
 };
 function saveDataUrl(dataUrl, kind) {
-  if (typeof dataUrl !== 'string' || dataUrl.length > 9 * 1024 * 1024) return null;
+  if (typeof dataUrl !== 'string' || dataUrl.length > 12 * 1024 * 1024) return null;
   const m = /^data:([a-z0-9.+-]+\/[a-z0-9.+-]+)(;[^,]*)?;base64,([\s\S]+)$/i.exec(dataUrl);
   if (!m) return null;
   const mime = m[1].toLowerCase();
   if (kind === 'image' && !mime.startsWith('image/')) return null;
   if (kind === 'audio' && !mime.startsWith('audio/')) return null;
+  if (kind === 'video' && !mime.startsWith('video/')) return null;
   const ext = MIME_EXT[mime];
   if (!ext) return null;
   const buf = Buffer.from(m[3], 'base64');
-  const max = kind === 'audio' ? 1.4 * 1024 * 1024 : 3.5 * 1024 * 1024;
-  if (buf.length > max) throw new Error(kind === 'audio' ? 'long' : 'image');
-  const name = (kind === 'audio' ? 'a_' : 'i_') + crypto.randomBytes(8).toString('hex') + '.' + ext;
+  const max = kind === 'audio' ? 1.4 * 1024 * 1024 : kind === 'video' ? 6.5 * 1024 * 1024 : 3.5 * 1024 * 1024;
+  if (buf.length > max) throw new Error(kind === 'audio' ? 'long' : kind === 'video' ? 'vid_big' : 'image');
+  const name = (kind === 'audio' ? 'a_' : kind === 'video' ? 'v_' : 'i_') + crypto.randomBytes(8).toString('hex') + '.' + ext;
   fs.writeFileSync(path.join(UPLOAD_DIR, name), buf);
   return '/uploads/' + name;
 }
@@ -201,9 +204,9 @@ function doAct(user, body) {
   /* ---------- posts ---------- */
   if (type === 'post-create') {
     const text = clean(body.text, 280);
-    const media = body.media ? saveDataUrl(body.media, 'image') : null;
+    const media = body.media ? saveDataUrl(body.media, /^data:video\//i.test(String(body.media)) ? 'video' : 'image') : null;
     const groupId = body.group ? str(body.group) : null;
-    if (!text && !media) throw new Error(body.media ? 'image' : 'empty');
+    if (!text && !media) throw new Error(body.media ? (/^data:video\//i.test(String(body.media)) ? 'vid_big' : 'image') : 'empty');
     if (groupId) {
       const g = findGroup(groupId);
       if (!g || !g.members.includes(me.id)) throw new Error('forbidden');
