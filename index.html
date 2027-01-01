@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
+<meta name="description" content="Xeron — شبكة اجتماعية عربية">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Xeron">
 <title>Xeron</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -480,6 +488,7 @@ const ICO = {
   inbox: '<path d="M4.2 13.4 6.3 5.6A2 2 0 0 1 8.2 4.2h7.6a2 2 0 0 1 1.9 1.4l2.1 7.8"/><path d="M4.2 13.4h4.4l1 2.6h4.8l1-2.6h4.4v4.4a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2z"/>',
   compass: '<circle cx="12" cy="12" r="8.4"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/>',
   send: '<path d="M20.4 3.6 3.8 10.4l6.4 2.9 2.8 6.4z"/><path d="m10.2 13.3 4.5-4.5"/>',
+  download: '<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/>',
   note: '<path d="M5.4 4.4h13.2a1.2 1.2 0 0 1 1.2 1.2v12.8a1.2 1.2 0 0 1-1.2 1.2H5.4a1.2 1.2 0 0 1-1.2-1.2V5.6a1.2 1.2 0 0 1 1.2-1.2z"/><path d="M8.2 8.6h7.6M8.2 12.2h7.6M8.2 15.8h4.6"/>',
   play: '<path d="M8 5.4v13.2l11-6.6z" fill="currentColor" stroke="none"/>',
   stop: '<rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.6" fill="currentColor" stroke="none"/>',
@@ -536,7 +545,11 @@ ar:{
   m_empty:"لا توجد أغاني بعد — شارك أغنيتك المفضلة!", m_open:"فتح رابط الأغنية ↗", m_share:"مشاركة", m_bad_audio:"اختر ملفاً صوتياً", m_big:"الملف الصوتي كبير جداً (6 ميغابايت كحد أقصى)", err_track_big:"الملف الصوتي كبير جداً (6 ميغابايت كحد أقصى)",
   st_media:"صورة أو فيديو للقصة (اختياري)", st_viewers:"من شاهد القصة", st_no_viewers:"لا مشاهدات بعد", err_media:"اختر صورة أو فيديو",
   p_cover_up:"رفع صورة من جهازك كخلفية للبروفايل", ok_cover:"تم تحديث خلفية البروفايل ", ok_avatar:"تم تحديث صورة الملف الشخصي ",
-  send_friend:"إرسال لصديق", send_friend_title:"مشاركة مع الأصدقاء", send_no_friends:"لا أصدقاء بعد — أضف صديقاً أولاً", sent_to:"تم الإرسال إلى {name}", m_cover:"صورة خلفية الأغنية (اختياري)", ok_cover_added:"تمت إضافة صورة الخلفية ", invite_sent:"تمت دعوة {name} للعب ",
+  send_friend:"إرسال لصديق", send_friend_title:"مشاركة مع الأصدقاء", send_no_friends:"لا أصدقاء بعد — أضف صديقاً أولاً", sent_to:"تم الإرسال إلى {name}", m_cover:"صورة خلفية الأغنية (اختياري)", ok_cover_added:"تمت إضافة صورة الخلفية ", invite_sent:"تمت دعوة {name} للعب ", ok_link_copied:"تم نسخ الرابط ", share_done:"تمت المشاركة ",
+  notif_ask_title:"تفعيل الإشعارات", notif_text:"اسمح للإشعارات ليصلك كل جديد من الرسائل والتنبيهات فوراً.", notif_allow:"السماح بالإشعارات", notif_later:"لاحقاً",
+  notif_granted:"تم تفعيل الإشعارات ", notif_denied:"الإشعارات غير مفعّلة — يمكنك السماح بها من إعدادات المتصفح", notif_unsupported:"هذا المتصفح لا يدعم الإشعارات",
+  notif_welcome:"مرحباً بك في Xeron — ستصلك التنبيهات هنا", notif_new_msg:"رسالة جديدة", notif_new_notif:"إشعار جديد",
+  install_app:"تثبيت التطبيق", install_hint:"لتثبيت Xeron على جهازك: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».", install_done:"تم تثبيت التطبيق ",
 
 
   ph_post:"بماذا تفكّر يا {name}؟", ph_post_group:"اكتب في المجموعة...",
@@ -625,7 +638,11 @@ fr:{
   m_empty:"Aucune chanson — partagez votre chanson préférée !", m_open:"Ouvrir le lien ↗", m_share:"Partager", m_bad_audio:"Choisissez un fichier audio", m_big:"Fichier audio trop lourd (6 Mo max)", err_track_big:"Fichier audio trop lourd (6 Mo max)",
   st_media:"Image ou vidéo de la story (facultatif)", st_viewers:"Qui a vu la story", st_no_viewers:"Aucune vue", err_media:"Choisissez une image ou une vidéo",
   p_cover_up:"Téléverser une image comme arrière-plan du profil", ok_cover:"Arrière-plan mis à jour ", ok_avatar:"Photo de profil mise à jour ",
-  send_friend:"Envoyer à un ami", send_friend_title:"Partager avec des amis", send_no_friends:"Aucun ami — ajoutez d’abord un ami", sent_to:"Envoyé à {name}", m_cover:"Image de fond de la chanson (facultatif)", ok_cover_added:"Image de fond ajoutée ", invite_sent:"{name} a été invité à jouer ",
+  send_friend:"Envoyer à un ami", send_friend_title:"Partager avec des amis", send_no_friends:"Aucun ami — ajoutez d’abord un ami", sent_to:"Envoyé à {name}", m_cover:"Image de fond de la chanson (facultatif)", ok_cover_added:"Image de fond ajoutée ", invite_sent:"{name} a été invité à jouer ", ok_link_copied:"Lien copié ", share_done:"Partagé ",
+  notif_ask_title:"Activer les notifications", notif_text:"Autorisez les notifications pour recevoir immédiatement les nouveaux messages et alertes.", notif_allow:"Autoriser les notifications", notif_later:"Plus tard",
+  notif_granted:"Notifications activées ", notif_denied:"Notifications désactivées — autorisez-les dans les réglages du navigateur", notif_unsupported:"Ce navigateur ne prend pas en charge les notifications",
+  notif_welcome:"Bienvenue sur Xeron — vous recevrez les alertes ici", notif_new_msg:"Nouveau message", notif_new_notif:"Nouvelle notification",
+  install_app:"Installer l’application", install_hint:"Pour installer Xeron : ouvrez le menu du navigateur puis choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ».", install_done:"Application installée ",
 
 
   ph_post:"Quoi de neuf, {name} ?", ph_post_group:"Écrire dans le groupe…",
@@ -717,7 +734,11 @@ en:{
   m_empty:"No songs yet — share your favorite song!", m_open:"Open song link ↗", m_share:"Share", m_bad_audio:"Choose an audio file", m_big:"Audio file too large (6 MB max)", err_track_big:"Audio file too large (6 MB max)",
   st_media:"Story image or video (optional)", st_viewers:"Who viewed the story", st_no_viewers:"No views yet", err_media:"Choose an image or video",
   p_cover_up:"Upload an image as profile background", ok_cover:"Profile background updated ", ok_avatar:"Profile photo updated ",
-  send_friend:"Send to friend", send_friend_title:"Share with friends", send_no_friends:"No friends yet — add a friend first", sent_to:"Sent to {name}", m_cover:"Song cover image (optional)", ok_cover_added:"Cover image added ", invite_sent:"{name} was invited to play ",
+  send_friend:"Send to friend", send_friend_title:"Share with friends", send_no_friends:"No friends yet — add a friend first", sent_to:"Sent to {name}", m_cover:"Song cover image (optional)", ok_cover_added:"Cover image added ", invite_sent:"{name} was invited to play ", ok_link_copied:"Link copied ", share_done:"Shared ",
+  notif_ask_title:"Enable notifications", notif_text:"Allow notifications to get new messages and alerts right away.", notif_allow:"Allow notifications", notif_later:"Later",
+  notif_granted:"Notifications enabled ", notif_denied:"Notifications are off — allow them from your browser settings", notif_unsupported:"This browser doesn’t support notifications",
+  notif_welcome:"Welcome to Xeron — alerts will show up here", notif_new_msg:"New message", notif_new_notif:"New notification",
+  install_app:"Install app", install_hint:"To install Xeron: open your browser menu and choose “Add to Home Screen” or “Install app”.", install_done:"App installed ",
 
 
   ph_post:"What’s on your mind, {name}?", ph_post_group:"Write in the group…",
@@ -855,6 +876,64 @@ function toast(msg) {
   const el = $('#toast'); el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
 }
+function notifSupported() { return typeof window !== 'undefined' && 'Notification' in window; }
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+async function shareLink(url, title, okKey = 'ok_link_copied') {
+  const label = title || t('brand');
+  if (navigator.share) {
+    try { await navigator.share({ title: label, text: label, url }); toast(t('share_done')); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let ok = false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); ok = true; } } catch (e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, url.length); ok = document.execCommand('copy'); ta.remove();
+    } catch (e) {}
+  }
+  toast(t(okKey));
+}
+function unreadCounts() {
+  const s = state.session;
+  if (!s) return { m: 0, n: 0 };
+  return {
+    m: state.chats.filter(c => c.users.includes(s)).reduce((a, c) => a + chatUnread(c), 0),
+    n: state.notifs.filter(x => x.to === s && !x.read).length
+  };
+}
+let notifAsked = false;
+function scheduleNotifAsk() {
+  if (!state.session || notifAsked || !notifSupported() || Notification.permission !== 'default') return;
+  notifAsked = true;
+  let snooze = 0; try { snooze = +(localStorage.getItem('xeron_notif_snooze') || 0); } catch (e) {}
+  if (Date.now() - snooze < 86400000) return;
+  setTimeout(() => {
+    if (!state.session || !notifSupported() || Notification.permission !== 'default') return;
+    const m = $('#modal');
+    if (m && !m.classList.contains('hidden')) return;
+    showNotifAsk();
+  }, 650);
+}
+function showNotifAsk() {
+  openModal(`<div class="card" style="border:0;box-shadow:none">
+    <div class="card-title">${ic('bell')} ${esc(t('notif_ask_title'))}
+      <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="notif-later">${ic('x')}</button></div>
+    <div class="card-pad">
+      <p class="muted" style="margin:0 0 14px;font-size:13.5px;line-height:1.7">${esc(t('notif_text'))}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" data-act="notif-allow" style="flex:1">${ic('bell')} ${esc(t('notif_allow'))}</button>
+        <button class="btn" data-act="notif-later">${esc(t('notif_later'))}</button>
+      </div>
+    </div></div>`);
+}
+function systemNotify(title, body) {
+  if (!notifSupported() || Notification.permission !== 'granted') return;
+  try { new Notification(title || t('brand'), { body: body || '', icon: '/icon-192.png', badge: '/icon-192.png', tag: 'xeron' }); } catch (e) {}
+}
 
 /* =========================================================
    STATE
@@ -937,9 +1016,14 @@ async function pull(force) {
   if (pulling) { clearTimeout(pullTimer); pullTimer = setTimeout(() => pull(force), 250); return; }
   pulling = true;
   try {
+    const beforeU = unreadCounts();
     const d = await api('/api/state', null, 'GET');
     const editing = busyTyping();
     absorb(d);
+    const afterU = unreadCounts();
+    if (document.hidden && (afterU.m > beforeU.m || afterU.n > beforeU.n)) {
+      systemNotify(t('brand'), afterU.m > beforeU.m ? t('notif_new_msg') : t('notif_new_notif'));
+    }
     if (!editing) {
       const v = state.route.view, p = state.route.param;
       if (state.session) {
@@ -1081,6 +1165,8 @@ function renderShell() {
           <button class="chip" data-act="lang-menu">${ic('globe')} ${esc(langLabel)}</button>
           <button class="chip" data-act="theme-menu">${ic('palette')} ${esc(themeName)}</button>
         </div>
+        ${!isStandalone() ? `<button class="btn sm wide" style="margin-top:8px" data-act="install-app">${ic('download')} ${esc(t('install_app'))}</button>` : ''}
+        ${notifSupported() && Notification.permission !== 'granted' ? `<button class="btn sm wide" style="margin-top:8px" data-act="notif-allow">${ic('bell')} ${esc(t('notif_ask_title'))}</button>` : ''}
         <button class="btn sm wide" style="margin-top:8px" data-act="logout">${esc(t('logout'))}</button>
       </div>
     </aside>
@@ -1518,7 +1604,9 @@ function viewProfile(id) {
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${mine ? `<button class="btn" data-act="edit-profile">${ic('pencil')} ${esc(t('p_edit'))}</button>
-                  <button class="btn" data-act="change-cover">${ic('image')} ${esc(t('p_cover'))}</button>`
+                  <button class="btn" data-act="change-cover">${ic('image')} ${esc(t('p_cover'))}</button>
+                  ${!isStandalone() ? `<button class="btn" data-act="install-app">${ic('download')} ${esc(t('install_app'))}</button>` : ''}
+                  ${notifSupported() && Notification.permission !== 'granted' ? `<button class="btn" data-act="notif-allow">${ic('bell')} ${esc(t('notif_ask_title'))}</button>` : ''}`
           : `${friendBtn(id)}
              <button class="btn ${following ? '' : 'primary'}" data-act="follow" data-id="${u.id}">${esc(following ? t('b_unfollow') : t('b_follow'))}</button>
              <button class="btn" data-act="open-chat" data-id="${u.id}">${ic('chat')} ${esc(t('b_message'))}</button>`}
@@ -1573,8 +1661,9 @@ function viewLessons() {
           <b class="gname">${ic('book')} ${esc(l.title)}</b>
           <div class="gdesc muted">${esc(l.desc || '')}</div>
           <div class="gmeta muted">${esc(a.name)} · ${timeAgo(l.createdAt)}</div>
-          <div style="display:flex;gap:6px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn sm primary" data-act="open-lesson" data-id="${l.id}">${esc(t('l_open'))}</button>
+            <button class="btn sm" data-act="share-lesson" data-id="${l.id}">${ic('link')} ${esc(t('b_share'))}</button>
             <button class="btn sm" data-act="send-friend" data-kind="lesson" data-id="${l.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
             ${l.author === state.session ? `<button class="btn sm" data-act="delete-lesson" data-id="${l.id}">${esc(t('del'))}</button>` : ''}
           </div>
@@ -1594,6 +1683,8 @@ function viewLesson(id) {
         <b style="font-size:14px">${ic('eye')} ${esc(t('l_preview'))}</b>
         <span style="flex:1"></span>
         <button class="btn sm" data-act="copy-code" data-id="${l.id}">${ic('copy')} ${esc(t('l_source'))}</button>
+        <button class="btn sm" data-act="share-lesson" data-id="${l.id}">${ic('link')} ${esc(t('b_share'))}</button>
+        <button class="btn sm" data-act="send-friend" data-kind="lesson" data-id="${l.id}">${ic('send')} ${esc(t('send_friend'))}</button>
         ${l.author === state.session ? `<button class="btn sm" data-act="delete-lesson" data-id="${l.id}">${esc(t('del'))}</button>` : ''}
       </div>
     </div>
@@ -1932,6 +2023,7 @@ function viewGames() {  const builtin = BUILTIN_GAMES();
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn sm primary" data-act="play-game" data-id="${g.id}" data-kind="bi">▶ ${esc(t('gm_play'))}</button>
             ${g.id === 'xo' ? `<button class="btn sm" data-act="invite-game" data-id="xo">${ic('users')} ${esc(t('play_friend'))}</button>` : ''}
+            <button class="btn sm" data-act="share-game" data-kind="bi" data-id="${g.id}" title="${esc(t('b_share'))}">${ic('link')}</button>
             <button class="btn sm" data-act="send-friend" data-kind="game" data-gkind="bi" data-id="${g.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
           </div>
         </div></div>`).join('')}
@@ -1947,6 +2039,7 @@ function viewGames() {  const builtin = BUILTIN_GAMES();
           <div class="gmeta muted">${esc(a.name)} · ${timeAgo(g.createdAt)}</div>
           <div style="display:flex;gap:6px">
             <button class="btn sm primary" data-act="play-game" data-id="${g.id}" data-kind="user">▶ ${esc(t('gm_play'))}</button>
+            <button class="btn sm" data-act="share-game" data-kind="user" data-id="${g.id}" title="${esc(t('b_share'))}">${ic('link')}</button>
             <button class="btn sm" data-act="send-friend" data-kind="game" data-gkind="user" data-id="${g.id}" title="${esc(t('send_friend'))}">${ic('send')}</button>
             ${g.author === state.session ? `<button class="btn sm" data-act="delete-game" data-id="${g.id}">${esc(t('del'))}</button>` : ''}
           </div>
@@ -2227,6 +2320,42 @@ document.addEventListener('click', async e => {
     else location.hash = hs;
     return;
   }
+  if (act === 'install-app') {
+    if (window._installEvt) {
+      const ev = window._installEvt; window._installEvt = null;
+      try { ev.prompt(); await ev.userChoice; } catch (err) {}
+    } else {
+      openModal(`<div class="card" style="border:0;box-shadow:none">
+        <div class="card-title">${ic('download')} ${esc(t('install_app'))}
+          <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
+        <div class="card-pad"><p class="muted" style="margin:0;font-size:13.5px;line-height:1.8">${esc(t('install_hint'))}</p></div></div>`);
+    }
+    return;
+  }
+  if (act === 'notif-allow') {
+    if (!notifSupported()) { toast(t('notif_unsupported')); return; }
+    const finish = perm => {
+      try { if (perm === 'granted') localStorage.removeItem('xeron_notif_snooze'); } catch (err) {}
+      render();
+      if (perm === 'granted') { toast(t('notif_granted')); systemNotify(t('brand'), t('notif_welcome')); }
+      else if (perm === 'denied') toast(t('notif_denied'));
+      else toast(t('notif_text'));
+    };
+    if (Notification.permission !== 'default') { closeModal(); finish(Notification.permission); return; }
+    closeModal();
+    try {
+      let settled = false;
+      const fin = v => { if (settled) return; settled = true; finish(v || Notification.permission); };
+      const r = Notification.requestPermission(fin);
+      if (r && typeof r.then === 'function') r.then(fin).catch(() => fin(Notification.permission));
+      setTimeout(() => fin(Notification.permission), 60000);
+    } catch (err) { finish(Notification.permission); }
+    return;
+  }
+  if (act === 'notif-later') {
+    try { localStorage.setItem('xeron_notif_snooze', String(Date.now())); } catch (err) {}
+    closeModal(); return;
+  }
   if (act === 'send-friend') {
     const kind = el.dataset.kind || '', gkind = el.dataset.gkind || '';
     friendPicker(t('send_friend_title'), 'send-friend-go', `data-kind="${esc(kind)}" data-id="${esc(id || '')}" data-gkind="${esc(gkind)}"`);
@@ -2304,16 +2433,16 @@ document.addEventListener('click', async e => {
     render(); return;
   }
   if (act === 'share') {
-    const r = await server('post-share', { id }); if (!r || !post(id)) return;
+    const p0 = post(id);
+    const r = await server('post-share', { id }); if (!r || !p0) return;
     const url = location.href.split('#')[0] + '#post-' + id;
-    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
     render();
     const btn = document.querySelector(`.post[data-post="${id}"] [data-act="share"]`);
     if (btn) {
       btn.innerHTML = ic('share') + ' ' + esc(t('b_share_done'));
       setTimeout(() => { if (btn.isConnected) btn.innerHTML = ic('share') + ' ' + esc(t('b_share')); }, 1600);
     }
-    toast(t('ok_shared'));
+    await shareLink(url, txt(p0.text).slice(0, 60), 'ok_shared');
     return;
   }
   if (act === 'delete-post') {
@@ -2485,8 +2614,7 @@ document.addEventListener('click', async e => {
     closeModal(); render(); toast(t('ok_profile')); return;
   }
   if (act === 'share-profile') {
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href.split('#')[0] + '#x-' + id).catch(() => {});
-    toast(t('ok_link_profile')); return;
+    await shareLink(location.href.split('#')[0] + '#x-' + id, user(id).name, 'ok_link_profile'); return;
   }
 
   /* --- chats --- */
@@ -2566,8 +2694,21 @@ document.addEventListener('click', async e => {
     const tr = (state.tracks || []).find(x => x.id === id); if (!tr) return;
     const r = await server('track-share', { id }); if (!r) return;
     const url = r.url || (location.href.split('#')[0] + '#track-' + id);
-    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
-    render(); toast(t('m_shared')); return;
+    render();
+    await shareLink(url, tr.title, 'm_shared'); return;
+  }
+  if (act === 'share-lesson') {
+    const l = state.lessons.find(x => x.id === id); if (!l) return;
+    await shareLink(location.href.split('#')[0] + '#lesson-' + id, l.title, 'ok_link_copied');
+    return;
+  }
+  if (act === 'share-game') {
+    const kind = el.dataset.kind || 'bi';
+    let title = t('gm_title');
+    if (kind === 'bi') { const g = BUILTIN_GAMES().find(x => x.id === id); title = g ? t(g.tk) : title; }
+    else { const g = state.games.find(x => x.id === id); if (!g) return; title = g.name; }
+    await shareLink(location.href.split('#')[0] + '#game-' + kind + '-' + id, title, 'ok_link_copied');
+    return;
   }
   if (act === 'close-modal') { closeModal(); return; }
 });
@@ -2596,6 +2737,7 @@ document.addEventListener('submit', async e => {
       state.profileTab = 'posts'; state.friendsTab = 'all'; state.draft = null;
       save(); render(); toast(t('auth_welcome', { name }));
       handleHash();
+      scheduleNotifAsk();
     } catch (er) { onApiError(er); }
     finally { if (btn) btn.disabled = false; }
     return;
@@ -2616,6 +2758,7 @@ document.addEventListener('submit', async e => {
       const wu = state.users.find(u => u.id === state.session);
       toast(t('auth_welcome', { name: wu ? wu.name : '' }));
       handleHash();
+      scheduleNotifAsk();
     } catch (er) { onApiError(er); }
     finally { if (btn) btn.disabled = false; }
     return;
@@ -2942,6 +3085,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { const f = $('#postForm'); if (f) f.requestSubmit(); }
 });
 
+/* ---------- PWA (installable app + service worker) ---------- */
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window._installEvt = e; });
+window.addEventListener('appinstalled', () => { try { toast(t('install_done')); } catch (e) {} });
+if ('serviceWorker' in navigator) {
+  const regSw = () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); };
+  if (document.readyState === 'complete') regSw(); else window.addEventListener('load', regSw);
+}
+
 /* ---------- boot ---------- */
 (async function boot() {
   if (!state.route) state.route = { view: 'home', param: null };
@@ -2956,6 +3107,7 @@ document.addEventListener('keydown', e => {
   if (state.route.view === 'profile' && state.route.param && !state.users.some(u => u.id === state.route.param)) state.route.param = state.session;
   render();
   handleHash();
+  scheduleNotifAsk();
   connectEvents();
 })();
 </script>
