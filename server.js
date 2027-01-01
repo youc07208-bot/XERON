@@ -20,7 +20,7 @@ const MAX_BODY = 12 * 1024 * 1024;
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 /* ============================ storage ============================ */
-const EMPTY = () => ({ users: [], posts: [], groups: [], stories: [], friendReqs: [], notifs: [], chats: [], chatGames: [], lessons: [], games: [], sessions: [] });
+const EMPTY = () => ({ users: [], posts: [], groups: [], stories: [], friendReqs: [], notifs: [], chats: [], chatGames: [], lessons: [], games: [], tracks: [], sessions: [] });
 let db = EMPTY();
 try {
   if (fs.existsSync(DB_FILE)) db = Object.assign(EMPTY(), JSON.parse(fs.readFileSync(DB_FILE, 'utf8')));
@@ -81,12 +81,13 @@ function saveDataUrl(dataUrl, kind) {
   if (kind === 'image' && !mime.startsWith('image/')) return null;
   if (kind === 'audio' && !mime.startsWith('audio/')) return null;
   if (kind === 'video' && !mime.startsWith('video/')) return null;
+  if (kind === 'music' && !mime.startsWith('audio/')) return null;
   const ext = MIME_EXT[mime];
   if (!ext) return null;
   const buf = Buffer.from(m[3], 'base64');
-  const max = kind === 'audio' ? 1.4 * 1024 * 1024 : kind === 'video' ? 6.5 * 1024 * 1024 : 3.5 * 1024 * 1024;
-  if (buf.length > max) throw new Error(kind === 'audio' ? 'long' : kind === 'video' ? 'vid_big' : 'image');
-  const name = (kind === 'audio' ? 'a_' : kind === 'video' ? 'v_' : 'i_') + crypto.randomBytes(8).toString('hex') + '.' + ext;
+  const max = kind === 'audio' ? 1.4 * 1024 * 1024 : (kind === 'video' || kind === 'music') ? 6.5 * 1024 * 1024 : 3.5 * 1024 * 1024;
+  if (buf.length > max) throw new Error(kind === 'audio' ? 'long' : kind === 'video' ? 'vid_big' : kind === 'music' ? 'track_big' : 'image');
+  const name = (kind === 'audio' ? 'a_' : kind === 'video' ? 'v_' : kind === 'music' ? 'm_' : 'i_') + crypto.randomBytes(8).toString('hex') + '.' + ext;
   fs.writeFileSync(path.join(UPLOAD_DIR, name), buf);
   return '/uploads/' + name;
 }
@@ -144,6 +145,7 @@ function stateFor(user) {
     saved: user ? (user.saved || []) : [],
     lessons: db.lessons,
     games: db.games,
+    tracks: db.tracks || [],
     session: sid,
     serverTime: now()
   };
@@ -252,14 +254,32 @@ function doAct(user, body) {
   /* ---------- stories ---------- */
   else if (type === 'story-create') {
     const text = clean(body.text, 120);
-    if (!text) throw new Error('empty');
+    const isVid = /^data:video\//i.test(String(body.media || ''));
+    const media = body.media ? saveDataUrl(body.media, isVid ? 'video' : 'image') : null;
+    if (!text && !media) throw new Error(body.media ? (isVid ? 'vid_big' : 'image') : 'empty');
     const c = STORY_PAL[Math.max(0, Math.min(STORY_PAL.length - 1, parseInt(body.color, 10) || 0))] || STORY_PAL[0];
-    db.stories.unshift({ id: uid('s'), author: me.id, text, c1: c[0], c2: c[1], createdAt: now(), views: 0 });
+    const st = { id: uid('s'), author: me.id, text, c1: c[0], c2: c[1], createdAt: now(), views: 0, viewers: [], likes: [] };
+    if (media) { st.media = media; st.mediaType = isVid ? 'video' : 'image'; }
+    db.stories.unshift(st);
     if (db.stories.length > 200) db.stories.length = 200;
+    res.id = st.id;
   }
   else if (type === 'story-view') {
     const s = db.stories.find(x => x.id === str(body.id));
-    if (s) s.views = (s.views || 0) + 1;
+    if (s) {
+      s.views = (s.views || 0) + 1;
+      if (!Array.isArray(s.viewers)) s.viewers = [];
+      if (!s.viewers.includes(me.id)) s.viewers.push(me.id);
+      if (!Array.isArray(s.likes)) s.likes = [];
+    }
+  }
+  else if (type === 'story-like') {
+    const s = db.stories.find(x => x.id === str(body.id));
+    if (!s) throw new Error('notfound');
+    if (!Array.isArray(s.likes)) s.likes = [];
+    const i = s.likes.indexOf(me.id);
+    if (i >= 0) s.likes.splice(i, 1); else s.likes.push(me.id);
+    res.liked = i < 0; res.likes = s.likes.length;
   }
 
   /* ---------- follow / friends ---------- */
@@ -364,8 +384,14 @@ function doAct(user, body) {
       me.bio = { ar: bio, fr: bio, en: bio };
     }
     if (body.cover !== undefined && body.cover !== null) {
-      const c = validCover(body.cover);
-      if (c) me.cover = c;
+      if (body.cover && typeof body.cover === 'object' && body.cover.img) {
+        const saved = saveDataUrl(body.cover.img, 'image');
+        if (!saved) throw new Error('image');
+        me.cover = { img: saved };
+      } else {
+        const c = validCover(body.cover);
+        if (c) me.cover = c;
+      }
     }
     if (body.avatar !== undefined) {
       if (body.avatar === null || body.avatar === '') me.avatar = null;
@@ -381,6 +407,33 @@ function doAct(user, body) {
       if (!checkPw(body.curPw || '', me.pw)) throw new Error('bad_pw');
       me.pw = hashPw(np);
     }
+  }
+
+  /* ---------- music (tracks) ---------- */
+  else if (type === 'track-create') {
+    const title = clean(body.title, 80);
+    if (!title) throw new Error('empty');
+    if (!Array.isArray(db.tracks)) db.tracks = [];
+    const audio = body.audio ? saveDataUrl(body.audio, 'music') : null;
+    const url = clean(body.url || '', 300);
+    if (!audio && !url) throw new Error(body.audio ? 'track_big' : 'empty');
+    const tr = { id: uid('tr'), author: me.id, title, artist: clean(body.artist || '', 60), url, audio, shares: 0, createdAt: now() };
+    db.tracks.unshift(tr);
+    if (db.tracks.length > 300) db.tracks.length = 300;
+    res.id = tr.id;
+  }
+  else if (type === 'track-delete') {
+    const tr = (db.tracks || []).find(x => x.id === str(body.id));
+    if (!tr) throw new Error('notfound');
+    if (tr.author !== me.id) throw new Error('forbidden');
+    db.tracks = db.tracks.filter(x => x.id !== tr.id);
+  }
+  else if (type === 'track-share') {
+    const tr = (db.tracks || []).find(x => x.id === str(body.id));
+    if (!tr) throw new Error('notfound');
+    tr.shares = (tr.shares || 0) + 1;
+    res.url = tr.url || '';
+    res.shares = tr.shares;
   }
 
   /* ---------- lessons / games ---------- */
