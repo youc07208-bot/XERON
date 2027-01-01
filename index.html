@@ -20,10 +20,35 @@ html,body{margin:0;padding:0}
 body{
   font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
   background-color:var(--bg);color:var(--text);min-height:100vh;line-height:1.55;
-  background-image:radial-gradient(900px 500px at 90% -10%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 60%),
-                   radial-gradient(700px 420px at 5% 0%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 60%);
+  position:relative;overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 680px at 92% -12%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 60%),
+    radial-gradient(900px 600px at -5% 15%,color-mix(in srgb,var(--accent2) 34%,transparent),transparent 58%),
+    radial-gradient(760px 520px at 72% 105%,color-mix(in srgb,var(--like) 26%,transparent),transparent 62%),
+    radial-gradient(640px 460px at 18% 88%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%),
+    linear-gradient(160deg,color-mix(in srgb,var(--bg) 96%,#000),var(--bg) 45%,color-mix(in srgb,var(--accent) 12%,var(--bg)));
   background-attachment:fixed;
 }
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:
+    linear-gradient(to right,color-mix(in srgb,var(--text) 6%,transparent) 1px,transparent 1px),
+    linear-gradient(to bottom,color-mix(in srgb,var(--text) 6%,transparent) 1px,transparent 1px),
+    radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 55%);
+  background-size:64px 64px,64px 64px,100% 100%;
+  opacity:.55;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 35%,#000 30%,transparent 95%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 35%,#000 30%,transparent 95%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+    conic-gradient(from 210deg at 50% 50%,transparent 0deg,color-mix(in srgb,var(--accent) 10%,transparent) 90deg,transparent 180deg,color-mix(in srgb,var(--accent2) 10%,transparent) 270deg,transparent 360deg);
+  opacity:.9;
+}
+html[data-theme="light"] body::before{opacity:.42}
+html[data-theme="light"] body::after{opacity:.45}
 button,input,textarea{font-family:inherit}
 ::selection{background:var(--accent);color:#fff}
 .hidden{display:none!important}
@@ -68,7 +93,7 @@ button,input,textarea{font-family:inherit}
 .rail{position:sticky;top:72px;height:fit-content;display:flex;flex-direction:column;gap:16px}
 
 /* ---------- cards ---------- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.card{background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .card-pad{padding:14px}
 .card-title{font-weight:700;font-size:14.5px;padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;
@@ -243,7 +268,7 @@ button,input,textarea{font-family:inherit}
 
 /* ---------- auth ---------- */
 .auth{min-height:100vh;display:grid;place-items:center;padding:24px}
-.auth-card{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.auth-card{width:min(560px,100%);background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid color-mix(in srgb,var(--text) 12%,var(--line));border-radius:22px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .logo-big{font-size:34px;font-weight:900;letter-spacing:-1px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .auth-card h3{margin:20px 0 10px;font-size:15px;color:var(--muted);font-weight:600}
@@ -347,6 +372,59 @@ button,input,textarea{font-family:inherit}
   .shell.has-chat .chat-list{display:none}
 }
 @media (max-width:640px){ .search-wrap{display:none} .brand .t{display:none} .icon-btn{width:34px;height:34px} }
+
+/* ---------- Instagram-style overrides ---------- */
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.avatar-edit{position:relative;display:inline-block;cursor:pointer}
+.avatar-edit .cam{position:absolute;bottom:2px;inset-inline-end:2px;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:2.5px solid var(--panel);
+  display:grid;place-items:center;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.stories{gap:14px;padding:14px 16px}
+.story{width:76px}
+.story .ring{width:68px;height:68px;padding:2.8px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.story .ring>span{border:3px solid var(--panel);overflow:hidden;position:relative}
+.story .ring>span img,.story .ring>span video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.story.add .ring{background:none;padding:0;position:relative}
+.story.add .ring>span{border:2px dashed color-mix(in srgb,var(--accent) 60%,var(--line));background:var(--panel2);color:var(--text)}
+.story.add .plus-badge{position:absolute;bottom:1px;inset-inline-end:1px;width:22px;height:22px;border-radius:50%;
+  background:#0095f6;color:#fff;border:2.5px solid var(--panel);display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}
+.story-view video,.story-view img.story-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.story-view>*:not(.story-bg):not(video){position:relative;z-index:2}
+.composer.ig{padding:12px 14px}
+.composer.ig .row{align-items:center}
+.composer.ig textarea{min-height:42px;padding:10px 14px;background:var(--panel2);border-radius:22px;font-size:14.5px;border:1px solid var(--line)}
+.composer.ig .composer-foot{border-top:0;margin-top:8px;padding-top:2px}
+.post.ig{padding:0;margin-bottom:20px;border-radius:16px}
+.post.ig .post-head{padding:12px 14px;margin:0}
+.post.ig .post-group{padding:0 14px 8px;margin:0}
+.post.ig .post-media{border-radius:0;margin:0;background:#000}
+.post.ig .post-media img,.post.ig .post-media video{width:100%;max-height:600px;object-fit:cover;display:block}
+.post.ig .post-actions{border-top:0;padding:8px 10px 4px;gap:2px}
+.post.ig .post-actions button{flex:0 0 auto;padding:8px 10px;border-radius:50%}
+.post.ig .post-actions button.save-end{margin-inline-start:auto}
+.post.ig .post-stats{padding:0 14px 6px;font-size:13.5px;color:var(--text);font-weight:700;gap:12px}
+.post.ig .post-text{padding:0 14px 8px;margin:0;font-size:14.5px;line-height:1.5}
+.post.ig .post-text b.cap-user{margin-inline-end:6px;cursor:pointer}
+.post.ig .comments{border-top:0;padding:0 14px 12px;margin-top:0}
+.post.ig .comment-form{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.post.ig .comment-form input{background:transparent;border:0;padding:6px 4px;border-radius:0}
+.post.ig .comment-form input:focus{border:0}
+
+html[data-theme="midnight"]{--bg:#05070f;--panel:#0c1121;--panel2:#131a30;--text:#e6ebff;--muted:#7d8bb8;--line:#1d2747;--accent:#6366f1;--accent2:#a855f7}
+html[data-theme="neon"]{--bg:#06060d;--panel:#10101f;--panel2:#191933;--text:#f5f3ff;--muted:#a19ec7;--line:#2a2a52;--accent:#ff00c8;--accent2:#00f5ff}
+html[data-theme="rose"]{--bg:#190a12;--panel:#26101c;--panel2:#331626;--text:#ffe8f2;--muted:#c996ad;--line:#4a2037;--accent:#f43f5e;--accent2:#fb7185}
+html[data-theme="lavender"]{--bg:#120d1f;--panel:#1c1530;--panel2:#261d40;--text:#f2ecff;--muted:#a999cc;--line:#382a5c;--accent:#a78bfa;--accent2:#e879f9}
+html[data-theme="amber"]{--bg:#170f05;--panel:#241809;--panel2:#33220d;--text:#fff3df;--muted:#c4a77d;--line:#4a3316;--accent:#f59e0b;--accent2:#fbbf24}
+html[data-theme="emerald"]{--bg:#041410;--panel:#09211b;--panel2:#0e2e26;--text:#e4fff7;--muted:#7cb8a7;--line:#164539;--accent:#10b981;--accent2:#34d399}
+html[data-theme="crimson"]{--bg:#170608;--panel:#240b0e;--panel2:#331014;--text:#ffe8ea;--muted:#c48e94;--line:#4d191f;--accent:#ef4444;--accent2:#f97316}
+html[data-theme="slate"]{--bg:#0c1118;--panel:#151d28;--panel2:#1e2938;--text:#e8eef5;--muted:#8fa1b8;--line:#2c3a4f;--accent:#38bdf8;--accent2:#818cf8}
+html[data-theme="coffee"]{--bg:#140e0a;--panel:#211711;--panel2:#2e2018;--text:#f7ece4;--muted:#bda18e;--line:#453125;--accent:#d97706;--accent2:#ea580c}
+html[data-theme="sakura"]{--bg:#fff5f8;--panel:#ffffff;--panel2:#fff0f4;--text:#3b1625;--muted:#9e667c;--line:#f5d0de;--accent:#ec4899;--accent2:#f472b6}
+html[data-theme="aurora"]{--bg:#061214;--panel:#0b2024;--panel2:#102e33;--text:#e6fffd;--muted:#7ebdb8;--line:#1a474f;--accent:#2dd4bf;--accent2:#818cf8}
+html[data-theme="cyber"]{--bg:#0b0b05;--panel:#17170b;--panel2:#242411;--text:#ffffe6;--muted:#b8b87d;--line:#3d3d1c;--accent:#eab308;--accent2:#22d3ee}
+html[data-theme="royal"]{--bg:#0d081c;--panel:#170f2e;--panel2:#211642;--text:#f3edff;--muted:#a191cc;--line:#352466;--accent:#8b5cf6;--accent2:#f59e0b}
+html[data-theme="nord"]{--bg:#242933;--panel:#2e3440;--panel2:#3b4252;--text:#eceff4;--muted:#a3be8c;--line:#434c5e;--accent:#88c0d0;--accent2:#81a1c1}
+html[data-theme="desert"]{--bg:#1c120a;--panel:#2b1c10;--panel2:#3b2717;--text:#fff0e0;--muted:#c7a483;--line:#543822;--accent:#f97316;--accent2:#eab308}
 </style>
 </head>
 <body>
@@ -408,7 +486,8 @@ const ICO = {
   snake: '<path d="M5 19h8.4a3.9 3.9 0 0 0 0-7.8H9.2a3.4 3.4 0 0 1 0-6.8h7.6"/><circle cx="18.6" cy="4.4" r="1.5" fill="currentColor" stroke="none"/>',
   hammer: '<path d="M13.2 5.4 19 11.2"/><path d="M11.6 6.2 14 3.8l6.2 6.2-2.4 2.4z"/><path d="M12.6 11.8 4 20.4"/>',
   expand: '<path d="M9 4H4v5"/><path d="M4 4l6 6"/><path d="M15 20h5v-5"/><path d="M20 20l-6-6"/>',
-  shrink: '<path d="M4 9h5V4"/><path d="M9 9 4 4"/><path d="M20 15h-5v5"/><path d="M15 15l5 5"/>'
+  shrink: '<path d="M4 9h5V4"/><path d="M9 9 4 4"/><path d="M20 15h-5v5"/><path d="M15 15l5 5"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'
 };
 function ic(name, cls = '') { return `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[name] || ''}</svg>`; }
 
@@ -450,6 +529,12 @@ ar:{
   remember:"تذكرني",
   your_story:"قصتك", story_text:"اكتب نص القصة...", story_color:"اللون", story_publish:"نشر القصة",
   story_done:"تم نشر قصتك ", story_views:"مشاهدة",
+  nav_music:"الأغاني", m_title:"الأغاني المفضلة", m_new:"نشر أغنية", m_name:"اسم الأغنية", m_artist:"اسم الفنان (اختياري)", m_url:"رابط الأغنية (اختياري)",
+  m_audio:"أو ارفع ملفاً صوتياً من جهازك (MP3 / WAV)", m_publish:"نشر الأغنية", m_published:"تم نشر الأغنية ", m_deleted:"تم حذف الأغنية ", m_shared:"تم نسخ رابط الأغنية ",
+  m_empty:"لا توجد أغاني بعد — شارك أغنيتك المفضلة!", m_open:"فتح رابط الأغنية ↗", m_share:"مشاركة", m_bad_audio:"اختر ملفاً صوتياً", m_big:"الملف الصوتي كبير جداً (6 ميغابايت كحد أقصى)", err_track_big:"الملف الصوتي كبير جداً (6 ميغابايت كحد أقصى)",
+  st_media:"صورة أو فيديو للقصة (اختياري)", st_viewers:"من شاهد القصة", st_no_viewers:"لا مشاهدات بعد", err_media:"اختر صورة أو فيديو",
+  p_cover_up:"رفع صورة من جهازك كخلفية للبروفايل", ok_cover:"تم تحديث خلفية البروفايل ", ok_avatar:"تم تحديث صورة الملف الشخصي ",
+
   ph_post:"بماذا تفكّر يا {name}؟", ph_post_group:"اكتب في المجموعة...",
   btn_art:"خلفية", btn_image:"صورة", btn_video:"فيديو", btn_post:"نشر",
   err_empty:"اكتب شيئاً أو أضف صورة أو فيديو", err_long:"النص طويل جداً (280 حرفاً كحد أقصى)", ok_posted:"تم نشر المنشور ",
@@ -531,6 +616,12 @@ fr:{
   remember:"Se souvenir de moi",
   your_story:"Votre story", story_text:"Écrivez votre story…", story_color:"Couleur", story_publish:"Publier la story",
   story_done:"Story publiée ", story_views:"vues",
+  nav_music:"Musique", m_title:"Morceaux préférés", m_new:"Publier une chanson", m_name:"Titre de la chanson", m_artist:"Artiste (facultatif)", m_url:"Lien de la chanson (facultatif)",
+  m_audio:"ou téléversez un fichier audio (MP3 / WAV)", m_publish:"Publier la chanson", m_published:"Chanson publiée ", m_deleted:"Chanson supprimée ", m_shared:"Lien copié ",
+  m_empty:"Aucune chanson — partagez votre chanson préférée !", m_open:"Ouvrir le lien ↗", m_share:"Partager", m_bad_audio:"Choisissez un fichier audio", m_big:"Fichier audio trop lourd (6 Mo max)", err_track_big:"Fichier audio trop lourd (6 Mo max)",
+  st_media:"Image ou vidéo de la story (facultatif)", st_viewers:"Qui a vu la story", st_no_viewers:"Aucune vue", err_media:"Choisissez une image ou une vidéo",
+  p_cover_up:"Téléverser une image comme arrière-plan du profil", ok_cover:"Arrière-plan mis à jour ", ok_avatar:"Photo de profil mise à jour ",
+
   ph_post:"Quoi de neuf, {name} ?", ph_post_group:"Écrire dans le groupe…",
   btn_art:"Fond", btn_image:"Image", btn_video:"Vidéo", btn_post:"Publier",
   err_empty:"Écrivez quelque chose ou ajoutez une image ou une vidéo", err_long:"Texte trop long (280 caractères max)",
@@ -615,6 +706,12 @@ en:{
   remember:"Remember me",
   your_story:"Your story", story_text:"Write your story…", story_color:"Color", story_publish:"Publish story",
   story_done:"Your story is live ", story_views:"views",
+  nav_music:"Music", m_title:"Favorite tracks", m_new:"Post a song", m_name:"Song title", m_artist:"Artist (optional)", m_url:"Song link (optional)",
+  m_audio:"or upload an audio file (MP3 / WAV)", m_publish:"Post song", m_published:"Song posted ", m_deleted:"Song deleted ", m_shared:"Song link copied ",
+  m_empty:"No songs yet — share your favorite song!", m_open:"Open song link ↗", m_share:"Share", m_bad_audio:"Choose an audio file", m_big:"Audio file too large (6 MB max)", err_track_big:"Audio file too large (6 MB max)",
+  st_media:"Story image or video (optional)", st_viewers:"Who viewed the story", st_no_viewers:"No views yet", err_media:"Choose an image or video",
+  p_cover_up:"Upload an image as profile background", ok_cover:"Profile background updated ", ok_avatar:"Profile photo updated ",
+
   ph_post:"What’s on your mind, {name}?", ph_post_group:"Write in the group…",
   btn_art:"Background", btn_image:"Image", btn_video:"Video", btn_post:"Post",
   err_empty:"Write something or add an image or video", err_long:"Text too long (280 chars max)", ok_posted:"Published ",
@@ -696,15 +793,31 @@ const COVERS = [
 ];
 function coverCss(c) {
   if (!c) return COVERS[0];
+  if (c.img) return 'url(\'' + c.img + '\') center/cover';
   if (c.art != null) return 'url(\'' + artUrl(c.art) + '\') center/cover';
   return COVERS[((c.k | 0) % COVERS.length + COVERS.length) % COVERS.length];
 }
 const THEMES = {
-  dark:   { s:['#121b2e','#6c5ce7'], n:{ar:'داكن',fr:'Sombre',en:'Dark'} },
-  light:  { s:['#ffffff','#6c5ce7'], n:{ar:'فاتح',fr:'Clair',en:'Light'} },
-  ocean:  { s:['#0a2233','#0ea5e9'], n:{ar:'محيط',fr:'Océan',en:'Ocean'} },
-  sunset: { s:['#26102f','#f43f5e'], n:{ar:'غروب',fr:'Coucher de soleil',en:'Sunset'} },
-  forest: { s:['#0f2318','#10b981'], n:{ar:'غابة',fr:'Forêt',en:'Forest'} }
+  dark:     { s:['#121b2e','#6c5ce7'], n:{ar:'داكن',fr:'Sombre',en:'Dark'} },
+  light:    { s:['#ffffff','#6c5ce7'], n:{ar:'فاتح',fr:'Clair',en:'Light'} },
+  ocean:    { s:['#0a2233','#0ea5e9'], n:{ar:'محيط',fr:'Océan',en:'Ocean'} },
+  sunset:   { s:['#26102f','#f43f5e'], n:{ar:'غروب',fr:'Coucher',en:'Sunset'} },
+  forest:   { s:['#0f2318','#10b981'], n:{ar:'غابة',fr:'Forêt',en:'Forest'} },
+  midnight: { s:['#0c1121','#6366f1'], n:{ar:'منتصف الليل',fr:'Minuit',en:'Midnight'} },
+  neon:     { s:['#10101f','#ff00c8'], n:{ar:'نيون',fr:'Néon',en:'Neon'} },
+  rose:     { s:['#26101c','#f43f5e'], n:{ar:'وردي داكن',fr:'Rose',en:'Rose'} },
+  lavender: { s:['#1c1530','#a78bfa'], n:{ar:'لافندر',fr:'Lavande',en:'Lavender'} },
+  amber:    { s:['#241809','#f59e0b'], n:{ar:'عنبر',fr:'Ambre',en:'Amber'} },
+  emerald:  { s:['#09211b','#10b981'], n:{ar:'زمردي',fr:'Émeraude',en:'Emerald'} },
+  crimson:  { s:['#240b0e','#ef4444'], n:{ar:'قرمزي',fr:'Cramoisi',en:'Crimson'} },
+  slate:    { s:['#151d28','#38bdf8'], n:{ar:'رمادي أنيق',fr:'Ardoise',en:'Slate'} },
+  coffee:   { s:['#211711','#d97706'], n:{ar:'قهوة',fr:'Café',en:'Coffee'} },
+  sakura:   { s:['#fff5f8','#ec4899'], n:{ar:'ساكورا',fr:'Sakura',en:'Sakura'} },
+  aurora:   { s:['#0b2024','#2dd4bf'], n:{ar:'شفق قطبي',fr:'Aurore',en:'Aurora'} },
+  cyber:    { s:['#17170b','#eab308'], n:{ar:'سايبر',fr:'Cyber',en:'Cyber'} },
+  royal:    { s:['#170f2e','#8b5cf6'], n:{ar:'ملكي',fr:'Royal',en:'Royal'} },
+  nord:     { s:['#2e3440','#88c0d0'], n:{ar:'نورد',fr:'Nord',en:'Nord'} },
+  desert:   { s:['#2b1c10','#f97316'], n:{ar:'صحراء',fr:'Désert',en:'Désert'} }
 };
 const COLORS = [['#7c3aed','#06b6d4'],['#f59e0b','#ef4444'],['#10b981','#3b82f6'],['#ec4899','#8b5cf6'],
                 ['#0ea5e9','#22c55e'],['#f43f5e','#f59e0b'],['#8b5cf6','#f97316'],['#14b8a6','#6366f1']];
@@ -742,7 +855,7 @@ const LKEY = 'xeron_prefs';
 const PREFS = ['lang', 'theme', 'remember', 'route', 'authTab', 'profileTab', 'friendsTab', 'groupsTab'];
 function seed() {
   return { users: [], posts: [], groups: [], stories: [], friendReqs: [], notifs: [], chats: [], chatGames: [], saved: [],
-    lessons: [], games: [], remember: true,
+    lessons: [], games: [], tracks: [], remember: true,
     session: null, lang: 'ar', theme: 'dark', route: { view: 'home', param: null }, query: '', draft: null,
     profileTab: 'posts', friendsTab: 'all', groupsTab: 'mine', coverDraft: null, authTab: 'signup' };
 }
@@ -763,7 +876,7 @@ function save() {
     localStorage.setItem(LKEY, JSON.stringify(p));
   } catch (e) {}
 }
-const KEEP = ['lang', 'theme', 'remember', 'route', 'query', 'draft', 'profileTab', 'friendsTab', 'groupsTab', 'coverDraft', 'authTab', '_chatDraft', '_avatarDraft'];
+const KEEP = ['lang', 'theme', 'remember', 'route', 'query', 'draft', 'profileTab', 'friendsTab', 'groupsTab', 'coverDraft', 'authTab', '_chatDraft', '_avatarDraft', '_storyDraft', '_trackAudio', '_trackName'];
 function absorb(d) {
   if (!d || typeof d !== 'object') return;
   const keep = {};
@@ -775,7 +888,7 @@ function absorb(d) {
   if (state.session && !state.users.some(u => u.id === state.session)) state.session = null;
 }
 const ERRMAP = { credentials: 'err_credentials', handle_taken: 'err_handle_taken', short_pw: 'err_short_pw', bad_pw: 'err_bad_pw', handle: 'err_handle',
-  empty: 'err_empty', long: 'err_long', image: 'err_image', vid_big: 'err_vid_big', mic: 'err_mic', forbidden: 'err_forbidden', notfound: 'err_notfound',
+  empty: 'err_empty', long: 'err_long', image: 'err_image', vid_big: 'err_vid_big', track_big: 'err_track_big', mic: 'err_mic', forbidden: 'err_forbidden', notfound: 'err_notfound',
   big: 'err_long', json: 'err_net', server: 'err_net', auth: 'err_session',
   turn: 'err_turn', cell: 'err_cell', ended: 'err_ended' };
 function onApiError(e) {
@@ -923,6 +1036,7 @@ function navItems() {
     { v:'groups', ic:'layers', t:t('nav_groups') },
     { v:'lessons', ic:'book', t:t('nav_lessons') },
     { v:'games', ic:'gamepad', t:t('nav_games') },
+    { v:'music', ic:'music', t:t('nav_music') },
     { v:'notifications', ic:'bell', t:t('nav_notifications'), n:unread },
     { v:'messages', ic:'chat', t:t('nav_messages'), n:unreadMsg },
     { v:'profile', ic:'user', t:t('nav_profile'), param:state.session },
@@ -966,7 +1080,7 @@ function renderShell() {
     <aside class="rail">${renderRail()}</aside>
   </div>
   <nav class="bottombar">
-    ${items.filter(i => ['home','explore','friends','groups','lessons','games'].includes(i.v)).concat(items.filter(i => i.v === 'profile')).map(i => `
+    ${items.filter(i => ['home','explore','friends','groups','lessons','games','music'].includes(i.v)).concat(items.filter(i => i.v === 'profile')).map(i => `
       <button class="${act(i.v)}" data-act="go" data-id="${i.v}" data-param="${i.param || ''}">
         <span class="ic">${ic(i.ic)}</span><span>${esc(i.t)}</span>
         ${i.n ? `<span class="badge">${i.n}</span>` : ''}
@@ -1033,6 +1147,7 @@ function renderView() {
     case 'lessons': return viewLessons();
     case 'lesson': return viewLesson(state.route.param);
     case 'games': return viewGames();
+    case 'music': return viewMusic();
     case 'notifications': return viewNotifications();
     case 'messages': return viewMessages();
     case 'profile': return viewProfile(state.route.param || state.session);
@@ -1044,22 +1159,25 @@ function renderView() {
 /* ---------- home ---------- */
 function viewHome() {
   const u = me();
-  const stories = state.stories.slice().sort((a, b) => b.createdAt - a.createdAt);
+  const stories = state.stories.filter(s => (Date.now() - (s.createdAt || 0)) < 86400000).sort((a, b) => b.createdAt - a.createdAt);
   const posts = state.posts.filter(p => !p.group || (group(p.group) && group(p.group).members.includes(u.id)))
     .sort((a, b) => b.createdAt - a.createdAt);
   return `
     <div class="card" style="margin-bottom:16px">
       <div class="stories">
-        <button class="story add" data-act="story-add"><div class="ring"><span>+</span></div><small>${esc(t('your_story'))}</small></button>
+        <button class="story add" data-act="story-add"><div class="ring"><span>${u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : esc(initials(u.name))}</span><i class="plus-badge">+</i></div><small>${esc(t('your_story'))}</small></button>
         ${stories.map(s => {
           const a = user(s.author);
+          const thumb = s.mediaType === 'image' ? `<img src="${esc(s.media)}" alt="">`
+            : s.mediaType === 'video' ? `<video src="${esc(s.media)}" muted playsinline></video>`
+            : (a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : esc(initials(a.name)));
           return `<button class="story" data-act="story" data-id="${s.id}">
-            <div class="ring"><span style="${a.avatar ? `background:url('${esc(a.avatar)}') center/cover` : `background:linear-gradient(135deg,${s.c1},${s.c2})`}">${a.avatar ? '' : esc(initials(a.name))}</span></div>
+            <div class="ring"><span style="background:linear-gradient(135deg,${s.c1 || '#6c5ce7'},${s.c2 || '#00c2ff'})">${thumb}</span></div>
             <small>${esc(a.name.split(' ')[0])}</small></button>`;
         }).join('')}
       </div>
     </div>
-    <div class="card composer" style="margin-bottom:16px">${composerHTML(u, null)}</div>
+    <div class="card composer ig" style="margin-bottom:16px">${composerHTML(u, null)}</div>
     <div id="feed">${posts.length ? posts.map(postCard).join('') : `<div class="card empty"><div class="big">${ic('inbox')}</div>${esc(t('empty_feed'))}<div class="muted" style="font-size:13px;margin-top:8px">${esc(t('home_hint'))}</div></div>`}</div>`;
 }
 function mediaHTML(m, lazy) {
@@ -1089,33 +1207,33 @@ function postCard(p) {
   const a = user(p.author), s = state.session;
   const liked = p.likes.includes(s), saved = state.saved.includes(p.id), mine = p.author === s;
   const g = p.group ? group(p.group) : null;
-  return `<article class="card post" data-post="${p.id}">
+  return `<article class="card post ig" data-post="${p.id}">
     <div class="post-head">
-      <button class="who" data-act="profile" data-id="${a.id}">${avatar(a, 44)}
-        <span class="who-txt"><b>${esc(a.name)} ${a.verified ? `<span class="vf">${ic('check')}</span>` : ''}</b>
-        <small>@${esc(a.handle)} · ${timeAgo(p.createdAt)}</small></span></button>
-      ${mine ? `<button class="btn sm" data-act="delete-post" data-id="${p.id}">${esc(t('del'))}</button>` : ''}
+      <button class="who" data-act="profile" data-id="${a.id}">${avatar(a, 36)}
+        <span class="who-txt"><b>${esc(a.handle)} ${a.verified ? `<span class="vf">${ic('check')}</span>` : ''}</b>
+        <small>${esc(a.name)} · ${timeAgo(p.createdAt)}</small></span></button>
+      ${mine ? `<button class="btn sm ghost" data-act="delete-post" data-id="${p.id}">${esc(t('del'))}</button>` : ''}
     </div>
     ${g ? `<div class="post-group"><button data-act="group" data-id="${g.id}">${ic('layers')} ${esc(gname(g))}</button></div>` : ''}
-    ${p.text ? `<p class="post-text">${richText(txt(p.text))}</p>` : ''}
     ${p.media ? `<div class="post-media">${mediaHTML(p.media, true)}</div>` : ''}
-    <div class="post-stats">
-      <span>${p.likes.length ? cnt(p.likes.length, 'likes', `<b>${p.likes.length}</b>`) : t('no_likes')}</span>
-      <span>${cnt(p.comments.length, 'comments')}</span>
-      <span>${cnt(p.shares, 'shares')}</span>
-    </div>
     <div class="post-actions">
-      <button class="${liked ? 'on' : ''}" data-act="like" data-id="${p.id}"><span class="heart">${ic('heart')}</span><span>${esc(liked ? t('b_liked') : t('b_like'))}</span></button>
-      <button data-act="focus-comment" data-id="${p.id}">${ic('chat')} ${esc(t('b_comment'))}</button>
-      <button data-act="share" data-id="${p.id}">${ic('share')} ${esc(t('b_share'))}</button>
-      <button class="${saved ? 'on save' : ''}" data-act="save" data-id="${p.id}">${ic('bookmark')} ${esc(saved ? t('b_saved') : t('b_save'))}</button>
+      <button class="${liked ? 'on' : ''}" data-act="like" data-id="${p.id}" title="${esc(t('b_like'))}"><span class="heart">${ic('heart')}</span></button>
+      <button data-act="focus-comment" data-id="${p.id}" title="${esc(t('b_comment'))}">${ic('chat')}</button>
+      <button data-act="share" data-id="${p.id}" title="${esc(t('b_share'))}">${ic('share')}</button>
+      <button class="save-end ${saved ? 'on save' : ''}" data-act="save" data-id="${p.id}" title="${esc(t('b_save'))}">${ic('bookmark')}</button>
     </div>
+    <div class="post-stats">
+      <span>${p.likes.length ? cnt(p.likes.length, 'likes', p.likes.length) : t('no_likes')}</span>
+      ${p.comments.length ? `<span>${cnt(p.comments.length, 'comments')}</span>` : ''}
+      ${p.shares ? `<span>${cnt(p.shares, 'shares')}</span>` : ''}
+    </div>
+    ${p.text ? `<p class="post-text"><b class="cap-user" data-act="profile" data-id="${a.id}">${esc(a.handle)}</b>${richText(txt(p.text))}</p>` : ''}
     <div class="comments">
-      ${p.comments.slice(-3).map(commentRow).join('')}
-      ${p.comments.length > 3 ? `<button class="link" data-act="all-comments" data-id="${p.id}">${esc(t('all_comments', { n: p.comments.length }))}</button>` : ''}
-      <form class="comment-form" data-post="${p.id}">${avatar(me(), 30)}
+      ${p.comments.slice(-2).map(commentRow).join('')}
+      ${p.comments.length > 2 ? `<button class="link" data-act="all-comments" data-id="${p.id}">${esc(t('all_comments', { n: p.comments.length }))}</button>` : ''}
+      <form class="comment-form" data-post="${p.id}">${avatar(me(), 26)}
         <input name="c" placeholder="${esc(t('ph_comment'))}" autocomplete="off" maxlength="300">
-        <button class="btn sm ghost" type="submit">${esc(t('btn_send'))}</button>
+        <button class="btn sm ghost" type="submit" style="color:#0095f6;font-weight:700">${esc(t('btn_send'))}</button>
       </form>
     </div>
   </article>`;
@@ -1371,7 +1489,7 @@ function viewProfile(id) {
   return `<div class="card" style="margin-bottom:16px">
     <div class="cover" style="background:${coverCss(u.cover)}"></div>
     <div class="profile-top">
-      ${avatar(u, 96)}
+      ${mine ? `<label class="avatar-edit" title="${esc(t('p_avatar'))}">${avatar(u, 96)}<span class="cam">${ic('image')}</span><input type="file" accept="image/*" id="avatarPageInput" class="hidden"></label>` : avatar(u, 96)}
       <div class="profile-name"><h2>${esc(u.name)}</h2>${u.verified ? `<span class="vf">${ic('check')} ${esc(t('p_verified'))}</span>` : ''}</div>
       <div class="muted">@${esc(u.handle)}</div>
       <p class="profile-bio">${esc(txt(u.bio) || t('p_no_bio'))}</p>
@@ -1689,6 +1807,49 @@ function BUILTIN_GAMES() {
     { id: 'mole', icon: 'hammer', tk: 'game_mole', dk: 'game_mole_d', fn: gMole }
   ];
 }
+/* ---------- music ---------- */
+function viewMusic() {
+  const list = (state.tracks || []).slice().sort((a, b) => b.createdAt - a.createdAt);
+  return `<div class="card" style="margin-bottom:16px">
+      <div class="card-title">${ic('music')} ${esc(t('m_title'))}
+        <button class="btn sm primary" style="margin-inline-start:auto" data-act="new-track">${ic('plus')} ${esc(t('m_new'))}</button></div>
+    </div>
+    ${list.length ? list.map(tr => {
+      const a = user(tr.author);
+      return `<div class="card" style="margin-bottom:14px;padding:14px">
+        <div class="post-head" style="margin-bottom:10px">
+          <button class="who" data-act="profile" data-id="${a.id}">${avatar(a, 36)}
+            <span class="who-txt"><b>${esc(a.name)}</b><small>@${esc(a.handle)} · ${timeAgo(tr.createdAt)}</small></span></button>
+          ${tr.author === state.session ? `<button class="btn sm ghost" data-act="del-track" data-id="${tr.id}">${esc(t('del'))}</button>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;flex:0 0 auto">${ic('music')}</div>
+          <div style="min-width:0;flex:1"><b style="display:block;font-size:15.5px">${esc(tr.title)}</b><small class="muted">${esc(tr.artist || '')}</small></div>
+        </div>
+        ${tr.audio ? `<audio controls preload="metadata" src="${esc(tr.audio)}" style="width:100%;height:38px;margin-bottom:8px"></audio>` : ''}
+        ${tr.url ? `<div style="margin-bottom:8px"><a href="${esc(tr.url)}" target="_blank" rel="noopener" class="link">${esc(t('m_open'))}</a></div>` : ''}
+        <div class="post-actions" style="padding-top:8px">
+          <button data-act="share-track" data-id="${tr.id}">${ic('share')} ${esc(t('m_share'))} (${tr.shares || 0})</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="card empty"><div class="big">${ic('music')}</div>${esc(t('m_empty'))}</div>`}`;
+}
+function showTrackForm() {
+  openModal(`<div class="card" style="border:0;box-shadow:none">
+    <div class="card-title">${ic('music')} ${esc(t('m_new'))}
+      <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
+    <form class="card-pad" data-form="track" style="display:flex;flex-direction:column;gap:10px">
+      <input class="field" name="title" placeholder="${esc(t('m_name'))}" required maxlength="80">
+      <input class="field" name="artist" placeholder="${esc(t('m_artist'))}" maxlength="60">
+      <input class="field" name="url" placeholder="${esc(t('m_url'))}" maxlength="300" dir="ltr">
+      <label class="chip" style="justify-content:center;padding:10px;border-style:dashed;cursor:pointer">
+        ${ic('music')} ${esc(t('m_audio'))}
+        <input type="file" id="trackAudioInput" accept="audio/*" class="hidden">
+      </label>
+      <div id="trackAudioName" class="muted" style="font-size:12px;text-align:center"></div>
+      <button class="btn primary" type="submit">${esc(t('m_publish'))}</button>
+    </form></div>`);
+}
 function viewGames() {
   const builtin = BUILTIN_GAMES();
   const userGames = state.games.slice().sort((a, b) => b.createdAt - a.createdAt);
@@ -1905,6 +2066,11 @@ function coverPickerHTML() {
   const isArt = cur && cur.art != null;
   return `<div>
     <div class="muted" style="font-size:13px;margin-bottom:8px">${esc(t('p_cover'))}</div>
+    <label class="chip" style="width:100%;justify-content:center;padding:10px;margin-bottom:10px;border-style:dashed;cursor:pointer">
+      ${ic('image')} ${esc(t('p_cover_up'))}
+      <input type="file" id="coverImgInput" accept="image/*" class="hidden">
+    </label>
+    ${cur && cur.img ? `<div style="height:74px;border-radius:12px;margin-bottom:10px;background:${coverCss(cur)};background-size:cover;background-position:center;border:2px solid var(--accent)"></div>` : ''}
     <div class="cover-grid">
       ${COVERS.map((c, i) => `<button type="button" class="cover-sw ${cur && cur.k === i ? 'on' : ''}" data-act="pick-cover" data-id="${i}" style="background:${c}"></button>`).join('')}
       <button type="button" class="cover-sw ${isArt ? 'on' : ''}" data-act="pick-cover" data-id="art" style="background:${isArt ? coverCss(cur) : 'linear-gradient(135deg,var(--panel2),var(--line))'};display:grid;place-items:center;font-size:12px;color:var(--text)">${ic('dice')} ${esc(t('p_cover_random'))}</button>
@@ -2126,23 +2292,57 @@ document.addEventListener('click', async e => {
   if (act === 'story') {
     const s = state.stories.find(x => x.id === id); if (!s) return;
     const a = user(s.author);
-    openModal(`<div class="story-view" style="background:linear-gradient(160deg,${s.c1},${s.c2})">
+    const bgMedia = s.mediaType === 'video' ? `<video class="story-bg" src="${esc(s.media)}" autoplay controls playsinline></video>`
+      : s.mediaType === 'image' ? `<img class="story-bg" src="${esc(s.media)}" alt="">` : '';
+    const viewers = (s.viewers || []).slice();
+    if (state.session && !viewers.includes(state.session)) viewers.push(state.session);
+    openModal(`<div class="story-view" style="background:linear-gradient(160deg,${s.c1 || '#6c5ce7'},${s.c2 || '#00c2ff'})">
+      ${bgMedia}
       <div class="story-bar"><i><b></b></i></div>
-      <div class="story-head">${avatar(a, 38)}<div><b>${esc(a.name)}</b><br><small style="opacity:.8">${timeAgo(s.createdAt)}</small></div>
+      <div class="story-head">${avatar(a, 38)}<div><b>${esc(a.name)}</b><br><small style="opacity:.85">${timeAgo(s.createdAt)}</small></div>
         <button class="story-close" data-act="close-modal" style="margin-inline-start:auto">${ic('x')}</button></div>
-      <div class="story-text">${esc(txt(s.text))}</div>
-      <div style="color:#fff;opacity:.8;font-size:12px;text-align:center">${ic('eye')} ${s.views} ${esc(t('story_views'))}</div></div>`);
+      ${s.text ? `<div class="story-text">${esc(txt(s.text))}</div>` : '<div></div>'}
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff">
+        <button type="button" class="btn sm" data-act="story-viewers" data-id="${s.id}" style="background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.25);color:#fff">${ic('eye')} ${viewers.length} ${esc(t('story_views'))}</button>
+        <button type="button" class="btn sm" id="storyLikeBtn" data-act="story-like" data-id="${s.id}" style="background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.25);color:${(s.likes || []).includes(state.session) ? '#ff4d6d' : '#fff'}">${ic('heart')} ${(s.likes || []).length}</button>
+      </div></div>`);
     server('story-view', { id });
-    setTimeout(() => { if (!$('#modal').classList.contains('hidden')) closeModal(); }, 5000);
+    if (s.mediaType !== 'video') {
+      setTimeout(() => { if (!$('#modal').classList.contains('hidden')) closeModal(); }, 5000);
+    }
+    return;
+  }
+  if (act === 'story-like') {
+    const r = await server('story-like', { id }); if (!r) return;
+    const btn = $('#storyLikeBtn');
+    if (btn) { btn.style.color = r.liked ? '#ff4d6d' : '#fff'; btn.innerHTML = ic('heart') + ' ' + r.likes; }
+    return;
+  }
+  if (act === 'story-viewers') {
+    const s = state.stories.find(x => x.id === id); if (!s) return;
+    const vs = (s.viewers || []).map(user);
+    openModal(`<div class="card" style="border:0;box-shadow:none">
+      <div class="card-title">${ic('eye')} ${esc(t('st_viewers'))} (${vs.length})
+        <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
+      <div class="card-pad" style="max-height:60vh;overflow:auto">
+        ${vs.length ? vs.map(u => `<div class="person">${avatar(u, 36)}<div class="txt"><b>${esc(u.name)}</b><small>@${esc(u.handle)}</small></div>${(s.likes || []).includes(u.id) ? `<span style="color:#ff4d6d">${ic('heart')}</span>` : ''}</div>`).join('')
+          : `<div class="empty" style="padding:18px">${esc(t('st_no_viewers'))}</div>`}
+      </div></div>`);
     return;
   }
   if (act === 'story-add') {
+    state._storyDraft = null;
     const palette = [['#7c3aed','#06b6d4'],['#f59e0b','#ef4444'],['#10b981','#3b82f6'],['#ec4899','#8b5cf6'],['#0ea5e9','#22c55e'],['#f43f5e','#f59e0b']];
     openModal(`<div class="card" style="border:0;box-shadow:none">
       <div class="card-title">${ic('sparkle')} ${esc(t('add_story'))}
         <button class="icon-btn" style="margin-inline-start:auto;width:32px;height:32px" data-act="close-modal">${ic('x')}</button></div>
       <form class="card-pad" data-form="story" style="display:flex;flex-direction:column;gap:10px">
-        <textarea name="text" class="field" rows="3" maxlength="120" placeholder="${esc(t('story_text'))}" required></textarea>
+        <label class="chip" style="justify-content:center;padding:12px;border-style:dashed;cursor:pointer">
+          ${ic('image')} ${esc(t('st_media'))}
+          <input type="file" id="storyMediaInput" accept="image/*,video/*" class="hidden">
+        </label>
+        <div id="storyMediaPreview" class="hidden" style="border-radius:12px;overflow:hidden;max-height:220px;background:#000"></div>
+        <textarea name="text" class="field" rows="2" maxlength="120" placeholder="${esc(t('story_text'))}"></textarea>
         <div style="display:flex;gap:8px;align-items:center">
           <span class="muted" style="font-size:13px">${esc(t('story_color'))}:</span>
           ${palette.map((c, i) => `<label style="cursor:pointer"><input type="radio" name="color" value="${i}" ${i === 0 ? 'checked' : ''} style="display:none"><span style="display:block;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,${c[0]},${c[1]});border:2px solid var(--line)"></span></label>`).join('')}
@@ -2245,6 +2445,18 @@ document.addEventListener('click', async e => {
     render(); toast(t('l_deleted')); return;
   }
 
+  if (act === 'new-track') { state._trackAudio = null; state._trackName = ''; showTrackForm(); return; }
+  if (act === 'del-track') {
+    const r = await server('track-delete', { id }); if (!r) return;
+    render(); toast(t('m_deleted')); return;
+  }
+  if (act === 'share-track') {
+    const tr = (state.tracks || []).find(x => x.id === id); if (!tr) return;
+    const r = await server('track-share', { id }); if (!r) return;
+    const url = r.url || (location.href.split('#')[0] + '#track-' + id);
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+    render(); toast(t('m_shared')); return;
+  }
   if (act === 'close-modal') { closeModal(); return; }
 });
 
@@ -2312,9 +2524,13 @@ document.addEventListener('submit', async e => {
 
   if (f.dataset.form === 'story') {
     const fd = new FormData(f), text = (fd.get('text') || '').trim();
-    if (!text) return;
-    const r = await server('story-create', { text, color: +(fd.get('color') || 0) });
+    const sm = state._storyDraft || null;
+    if (!text && !sm) { toast(t('err_empty')); return; }
+    const payload = { text, color: +(fd.get('color') || 0) };
+    if (sm && sm.data) payload.media = sm.data;
+    const r = await server('story-create', payload);
     if (!r) return;
+    state._storyDraft = null;
     closeModal(); render(); toast(t('story_done')); return;
   }
 
@@ -2358,6 +2574,17 @@ document.addEventListener('submit', async e => {
     return;
   }
 
+  if (f.dataset.form === 'track') {
+    const fd = new FormData(f);
+    const title = (fd.get('title') || '').trim();
+    if (!title) { toast(t('err_empty')); return; }
+    const payload = { title, artist: (fd.get('artist') || '').trim(), url: (fd.get('url') || '').trim() };
+    if (state._trackAudio) payload.audio = state._trackAudio;
+    const r = await server('track-create', payload);
+    if (!r) return;
+    state._trackAudio = null;
+    closeModal(); render(); toast(t('m_published')); return;
+  }
   if (f.dataset.form === 'lesson') {
     const fd = new FormData(f);
     const title = (fd.get('title') || '').trim(), desc = (fd.get('desc') || '').trim(), html = (fd.get('html') || '').trim();
@@ -2411,16 +2638,74 @@ document.addEventListener('input', e => {
   }
 });
 
-document.addEventListener('change', e => {
-  if (e.target.id === 'avatarInput') {
+document.addEventListener('change', async e => {
+  if (e.target.id === 'avatarInput' || e.target.id === 'avatarPageInput') {
     const file = e.target.files[0]; if (!file) return;
     if (!file.type.startsWith('image/')) { toast(t('err_image')); return; }
+    const inForm = e.target.id === 'avatarInput' && !!e.target.closest('form[data-form="profile"]');
+    if (!inForm) {
+      try {
+        const dataUrl = await compressImage(file, 400);
+        const r = await server('profile-save', { avatar: dataUrl }); if (!r) return;
+        render(); toast(t('ok_avatar'));
+      } catch (er) { toast(t('err_img_read')); }
+      return;
+    }
     compressImage(file, 400).then(dataUrl => {
       state._avatarDraft = dataUrl;
       const prev = document.querySelector('#avatarPrev');
       if (prev) prev.innerHTML = `<img src="${esc(dataUrl)}" alt="">`;
       const rm = document.querySelector('[data-act="avatar-remove"]'); if (rm) rm.disabled = false;
     }).catch(() => toast(t('err_img_read')));
+    return;
+  }
+  if (e.target.id === 'coverImgInput') {
+    const file = e.target.files[0]; if (!file) return;
+    if (!file.type.startsWith('image/')) { toast(t('err_image')); return; }
+    compressImage(file, 1200).then(dataUrl => {
+      state.coverDraft = { img: dataUrl };
+      if (document.querySelector('#modal [data-form="profile"]')) showEditProfile(); else showCoverModal(true);
+      toast(t('ok_cover'));
+    }).catch(() => toast(t('err_img_read')));
+    return;
+  }
+  if (e.target.id === 'trackAudioInput') {
+    const file = e.target.files[0]; if (!file) return;
+    if (!file.type.startsWith('audio/')) { toast(t('m_bad_audio')); e.target.value = ''; return; }
+    if (file.size > 6.5 * 1024 * 1024) { toast(t('m_big')); e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      state._trackAudio = reader.result;
+      state._trackName = file.name;
+      const nm = $('#trackAudioName'); if (nm) nm.textContent = file.name;
+    };
+    reader.onerror = () => toast(t('err_img_read'));
+    reader.readAsDataURL(file);
+    return;
+  }
+  if (e.target.id === 'storyMediaInput') {
+    const file = e.target.files[0]; if (!file) return;
+    const isVideo = file.type.startsWith('video/');
+    const isImage = file.type.startsWith('image/');
+    if (!isVideo && !isImage) { toast(t('err_media')); e.target.value = ''; return; }
+    if (isVideo && file.size > 6.5 * 1024 * 1024) { toast(t('err_vid_big')); e.target.value = ''; return; }
+    const preview = $('#storyMediaPreview');
+    const apply = (dataUrl) => {
+      state._storyDraft = { data: dataUrl, type: isVideo ? 'video' : 'image' };
+      if (preview) {
+        preview.classList.remove('hidden');
+        preview.innerHTML = isVideo ? `<video src="${dataUrl}" controls muted playsinline style="width:100%;max-height:220px;display:block"></video>`
+          : `<img src="${dataUrl}" style="width:100%;max-height:220px;object-fit:cover;display:block">`;
+      }
+    };
+    if (isImage) {
+      compressImage(file, 1280).then(apply).catch(() => toast(t('err_img_read')));
+    } else {
+      const reader = new FileReader();
+      reader.onload = () => apply(reader.result);
+      reader.onerror = () => toast(t('err_img_read'));
+      reader.readAsDataURL(file);
+    }
     return;
   }
   if (e.target.id === 'videoInput') {
